@@ -129,9 +129,9 @@ $stt = $offset;
     </div>
     
     <div class="page-actions">
-        <form method="GET" action="index.php" style="display: flex; gap: 10px; align-items: center;">
-            <label style="font-weight: 700; color: var(--text-heading); font-size: 0.88rem;">Chọn sân:</label>
-            <select name="san_id" onchange="this.form.submit()" style="padding: 9px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--primary); font-weight: 700; color: var(--primary); background: #ffffff; outline: none;">
+        <form method="GET" action="index.php" class="khunggio-filter-form">
+            <label class="khunggio-filter-label">Chọn sân:</label>
+            <select name="san_id" data-auto-submit="1" class="khunggio-select">
                 <?php while ($san = $san_list_result->fetch_assoc()) : ?>
                     <option value="<?php echo $san['san_id']; ?>" <?php echo ($san['san_id'] == $san_id_filter) ? 'selected' : ''; ?>>
                         <?php echo htmlspecialchars($san['ten_san']); ?> 
@@ -144,21 +144,21 @@ $stt = $offset;
 </div>
 
 <?php if ($success): ?>
-    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-success">
+        <i class="fas fa-check-circle"></i>
         <span><?php echo htmlspecialchars($success); ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($error): ?>
-    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #b91c1c; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-exclamation-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-error">
+        <i class="fas fa-exclamation-circle"></i>
         <span><?php echo htmlspecialchars($error); ?></span>
     </div>
 <?php endif; ?>
 
 <!-- 2-COLUMN LAYOUT (TABLE & ADD FORM) -->
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+<div class="khunggio-grid">
     
     <!-- LEFT: STANDARD RATE TABLE -->
     <div class="table-card">
@@ -175,7 +175,7 @@ $stt = $offset;
                         <th>KHUNG GIỜ</th>
                         <th>GIÁ SÂN 5</th>
                         <th>GIÁ SÂN 7</th>
-                        <th style="text-align: center;">THAO TÁC</th>
+                        <th class="col-center">THAO TÁC</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -186,7 +186,7 @@ $stt = $offset;
                         <tr>
                             <!-- Khung giờ -->
                             <td>
-                                <strong style="color: var(--text-heading); font-size: 0.95rem;">
+                                <strong class="kg-time-strong">
                                     <?php echo date("H:i", strtotime($kg['gio_bat_dau'])); ?> - <?php echo date("H:i", strtotime($kg['gio_ket_thuc'])); ?>
                                 </strong>
                             </td>
@@ -194,30 +194,30 @@ $stt = $offset;
                             <!-- Giá sân 5 -->
                             <td>
                                 <?php if ($current_loai_san == 'san_7'): ?>
-                                    <span style="color: var(--text-subtle);">-</span>
+                                    <span class="price-na">-</span>
                                 <?php else: ?>
-                                    <strong style="color: #059669; font-size: 0.95rem;"><?php echo number_format($kg['gia_tien']); ?> đ</strong>
+                                    <strong class="price-san5"><?php echo number_format($kg['gia_tien']); ?> đ</strong>
                                 <?php endif; ?>
                             </td>
 
                             <!-- Giá sân 7 -->
                             <td>
                                 <?php if ($current_loai_san == 'san_5'): ?>
-                                    <span style="color: var(--text-subtle);">-</span>
+                                    <span class="price-na">-</span>
                                 <?php else: ?>
-                                    <strong style="color: #d97706; font-size: 0.95rem;"><?php echo !empty($kg['gia_tien_san_7']) ? number_format($kg['gia_tien_san_7']) . ' đ' : '-'; ?></strong>
+                                    <strong class="price-san7"><?php echo !empty($kg['gia_tien_san_7']) ? number_format($kg['gia_tien_san_7']) . ' đ' : '-'; ?></strong>
                                 <?php endif; ?>
                             </td>
 
                             <!-- Thao tác -->
-                            <td style="text-align: center;">
-                                <div class="action-buttons-group" style="justify-content: center;">
+                            <td class="col-center">
+                                <div class="action-buttons-group is-centered">
                                     <a href="sua.php?khung_gio_id=<?php echo $kg['khung_gio_id']; ?>" class="btn-action-icon btn-edit" title="Sửa khung giờ">
                                         <i class="fas fa-edit"></i>
                                     </a>
                                     <a href="index.php?action=delete&khung_gio_id=<?php echo $kg['khung_gio_id']; ?>&san_id=<?php echo $san_id_filter; ?>" 
                                        class="btn-action-icon btn-cancel" 
-                                       onclick="return confirm('Xóa khung giờ này?');" title="Xóa khung giờ">
+                                       data-confirm-native="Xóa khung giờ này?" title="Xóa khung giờ">
                                         <i class="fas fa-trash-alt"></i>
                                     </a>
                                 </div>
@@ -226,7 +226,7 @@ $stt = $offset;
                         <?php endwhile; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="5" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                            <td colspan="5" class="admin-empty-td is-compact">
                                 Sân này hiện chưa có khung giờ nào được thiết lập.
                             </td>
                         </tr>
@@ -236,14 +236,14 @@ $stt = $offset;
         </div>
 
         <?php if ($tong_so_trang > 1) : ?>
-            <div class="admin-pagination-box" style="margin-top: 0;">
+            <div class="admin-pagination-box no-mt">
                 <?php 
                     $page_params = "san_id=" . urlencode($san_id_filter);
                     $pagination_range = function_exists('get_pagination_range') ? get_pagination_range($trang_hien_tai, $tong_so_trang, 1) : range(1, $tong_so_trang);
                 ?>
                 <?php if ($trang_hien_tai > 1): ?>
                     <a href="index.php?<?php echo $page_params; ?>&page=<?php echo $trang_hien_tai - 1; ?>" class="admin-page-btn" title="Trang trước">
-                        <i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-left"></i>
                     </a>
                 <?php endif; ?>
 
@@ -260,7 +260,7 @@ $stt = $offset;
 
                 <?php if ($trang_hien_tai < $tong_so_trang): ?>
                     <a href="index.php?<?php echo $page_params; ?>&page=<?php echo $trang_hien_tai + 1; ?>" class="admin-page-btn" title="Trang sau">
-                        <i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-right"></i>
                     </a>
                 <?php endif; ?>
             </div>
@@ -269,7 +269,7 @@ $stt = $offset;
 
     <!-- RIGHT: ADD NEW TIME SLOT FORM -->
     <div class="admin-form-card">
-        <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-heading); margin-bottom: 18px;">
+        <h3 class="form-card-heading">
             Thêm Khung Giờ Mới
         </h3>
         
@@ -293,23 +293,23 @@ $stt = $offset;
                 $is_san_5 = ($current_loai_san == 'san_5');
                 $is_san_7 = ($current_loai_san == 'san_7');
                 
-                $req_san_5 = ($is_san_7) ? "disabled readonly style='background-color: #f1f5f9; cursor: not-allowed; opacity: 0.6;'" : "required";
-                $req_san_7 = ($is_san_5) ? "disabled readonly style='background-color: #f1f5f9; cursor: not-allowed; opacity: 0.6;'" : "";
+                $req_san_5 = ($is_san_7) ? 'disabled readonly' : 'required';
+                $req_san_7 = ($is_san_5) ? 'disabled readonly' : '';
                 if ($current_loai_san == 'san_7') {
-                    $req_san_7 = "required";
+                    $req_san_7 = 'required';
                 }
             ?>
             <div class="form-group">
-                <label class="form-label">Giá Sân 5 (VND) <?php echo $is_san_7 ? '' : '<span style="color:#ef4444;">*</span>'; ?></label>
-                <input type="number" name="gia_tien" min="0" step="1000" class="form-control" <?php echo $req_san_5; ?> placeholder="ví dụ: 300000">
+                <label class="form-label">Giá Sân 5 (VND) <?php echo $is_san_7 ? '' : '<span class="required-mark">*</span>'; ?></label>
+                <input type="number" name="gia_tien" min="0" step="1000" class="form-control <?php echo $is_san_7 ? 'is-disabled' : ''; ?>" <?php echo $req_san_5; ?> placeholder="ví dụ: 300000">
             </div>
 
             <div class="form-group">
-                <label class="form-label">Giá Sân 7 (VND) <?php echo $current_loai_san == 'san_7' ? '<span style="color:#ef4444;">*</span>' : ''; ?></label>
-                <input type="number" name="gia_tien_san_7" min="0" step="1000" class="form-control" <?php echo $req_san_7; ?> placeholder="ví dụ: 600000">
+                <label class="form-label">Giá Sân 7 (VND) <?php echo $current_loai_san == 'san_7' ? '<span class="required-mark">*</span>' : ''; ?></label>
+                <input type="number" name="gia_tien_san_7" min="0" step="1000" class="form-control <?php echo $is_san_5 ? 'is-disabled' : ''; ?>" <?php echo $req_san_7; ?> placeholder="ví dụ: 600000">
             </div>
 
-            <button type="submit" class="btn-primary-modern" style="width: 100%; justify-content: center; margin-top: 10px;">
+            <button type="submit" class="btn-primary-modern btn-submit-full">
                 Thêm khung giờ
             </button>
         </form>

@@ -25,6 +25,13 @@ function togglePasswordVisibility(inputId, btn) {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  // 0. Bind password visibility toggle buttons
+  document.querySelectorAll(".btn-toggle-pass[data-target]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      togglePasswordVisibility(btn.dataset.target, btn);
+    });
+  });
+
   // 1. Login Form Validation
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {

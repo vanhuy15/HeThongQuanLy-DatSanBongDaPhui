@@ -6,16 +6,16 @@ Bộ kịch bản kiểm thử hiệu năng và an toàn giao dịch đồng th�
 
 ## 🎯 1. Danh Sách Các Kịch Bản Kiểm Thử (JMeter Test Plans)
 
-### 📁 Kịch bản 1: `RaceCondition_Booking_Test.jmx` (Chống đặt trùng slot đơn)
+### 📁 Kịch bản 1: `RaceCondition_Booking_Test.jmx` (FR2 — Chống đặt trùng slot đơn)
 - **Mục tiêu**: Đưa 50 luồng người dùng đồng thời gửi yêu cầu đặt **cùng 1 sân con** trong **cùng 1 khung giờ** và **cùng 1 ngày**.
 - **Kỳ vọng**:
-  - Nhờ cơ chế MySQL Transaction kết hợp `SELECT ... FOR UPDATE`, **duy nhất 1 request đầu tiên được duyệt thành công (HTTP 200/302)**.
-  - 49 request còn lại phải nhận thông báo lỗi xung đột: *"Khung giờ này vừa có người đặt"*, hoàn toàn không xảy ra tình trạng Double-Booking.
+  - Nhờ cơ chế MySQL Transaction kết hợp `SELECT ... FOR UPDATE` và ràng buộc `UNIQUE KEY unique_active_slot` trên bảng `dat_san_slots`, **duy nhất 1 request đầu tiên được duyệt thành công (HTTP 200/302)**.
+  - 49 request còn lại phải nhận thông báo lỗi xung đột, hoàn toàn không xảy ra tình trạng Double-Booking.
 
-### 📁 Kịch bản 2: `02_CompoundPitch_Conflict_Test.jmx` (Xung đột Sân 7 ghép & Sân 5 con)
+### 📁 Kịch bản 2: `02_CompoundPitch_Conflict_Test.jmx` (FR3 — Xung đột Sân 7 ghép & Sân 5 con)
 - **Mục tiêu**: 
-  - Nhóm 1 (20 threads) gửi yêu cầu đặt Sân 7 ghép (khóa 2 sân con A, B).
-  - Nhóm 2 (20 threads) gửi yêu cầu đặt lẻ Sân con A.
+  - Nhóm 1 (20 threads) gửi yêu cầu đặt Sân 7 ghép (ví dụ `Sân 7.1 (A+B)`, khóa 2 sân con `A,B`).
+  - Nhóm 2 (20 threads) gửi yêu cầu đặt lẻ Sân con `A`.
 - **Kỳ vọng**:
   - Khi một bên thành công, bên còn lại lập tức bị từ chối do xung đột thuộc tính `san_con_khoa`.
   - Tổng số đơn thành công trên toàn bộ cụm sân ghép luôn $\le 1$.

@@ -7,7 +7,61 @@ document.addEventListener("DOMContentLoaded", function () {
   initDateConstraints();
   initStarRatingEvents();
   initHistoryCountdowns();
+  initHistoryActions();
 });
+
+function initHistoryActions() {
+  const table = document.querySelector(".history-table");
+  if (table) {
+    table.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === "cancel-booking") {
+        cancelUserBooking(parseInt(btn.dataset.bookingId, 10));
+      } else if (action === "open-refund") {
+        openRefundModal(
+          parseInt(btn.dataset.bookingId, 10),
+          btn.dataset.pitchName || "",
+          parseInt(btn.dataset.amount || "0", 10)
+        );
+      } else if (action === "open-view-review") {
+        openViewReviewModal(
+          btn.dataset.pitchName || "",
+          parseInt(btn.dataset.stars || "5", 10),
+          btn.dataset.comment || ""
+        );
+      } else if (action === "open-review") {
+        openReviewModal(
+          parseInt(btn.dataset.bookingId, 10),
+          parseInt(btn.dataset.pitchId, 10),
+          btn.dataset.pitchName || "",
+          5,
+          ""
+        );
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const target = this.dataset.closeModal;
+      if (target === "reviewModal") closeReviewModal();
+      else if (target === "refundModal") closeRefundModal();
+      else if (target === "viewReviewModal") closeViewReviewModal();
+    });
+  });
+
+  const reviewForm = document.getElementById("reviewForm");
+  if (reviewForm) {
+    reviewForm.addEventListener("submit", submitReview);
+  }
+
+  const refundForm = document.getElementById("refundForm");
+  if (refundForm) {
+    refundForm.addEventListener("submit", submitRefundRequest);
+  }
+}
 
 function initHistoryCountdowns() {
   const countdownEls = document.querySelectorAll(".history-countdown");
@@ -37,7 +91,7 @@ function initHistoryCountdowns() {
         if (t.timerSpan) {
           t.timerSpan.textContent = "00:00 (Hết hạn)";
         }
-        t.el.style.color = "#ef4444";
+        t.el.classList.add("is-expired");
       }
     });
     if (allFinished) {
@@ -96,11 +150,7 @@ function setRating(val) {
   const stars = document.querySelectorAll(".star-item");
   stars.forEach((s) => {
     const sVal = parseInt(s.getAttribute("data-val"), 10);
-    if (sVal <= val) {
-      s.style.color = "#f59e0b";
-    } else {
-      s.style.color = "#e2e8f0";
-    }
+    s.classList.toggle("is-filled", sVal <= val);
   });
 }
 
@@ -112,12 +162,12 @@ function openReviewModal(datSanId, sanId, tenSan, soSao = 5, noiDung = "") {
   setRating(soSao);
 
   const modal = document.getElementById("reviewModal");
-  if (modal) modal.style.display = "flex";
+  if (modal) modal.classList.add("is-open");
 }
 
 function closeReviewModal() {
   const modal = document.getElementById("reviewModal");
-  if (modal) modal.style.display = "none";
+  if (modal) modal.classList.remove("is-open");
 }
 
 function openViewReviewModal(tenSan, soSao, noiDung) {
@@ -128,9 +178,9 @@ function openViewReviewModal(tenSan, soSao, noiDung) {
 
   let starsHtml = "";
   for (let i = 1; i <= 5; i++) {
-    starsHtml += i <= soSao 
-      ? '<i class="fas fa-star" style="color: #f59e0b; margin: 0 2px;"></i>' 
-      : '<i class="far fa-star" style="color: #cbd5e1; margin: 0 2px;"></i>';
+    starsHtml += i <= soSao
+      ? '<i class="fas fa-star review-star-icon is-filled"></i>'
+      : '<i class="far fa-star review-star-icon is-empty"></i>';
   }
   const starContainer = document.getElementById("viewStarContainer");
   if (starContainer) starContainer.innerHTML = starsHtml;
@@ -141,12 +191,12 @@ function openViewReviewModal(tenSan, soSao, noiDung) {
   const commentBox = document.getElementById("viewCommentBox");
   if (commentBox) commentBox.textContent = (noiDung && noiDung.trim() !== "") ? noiDung : "(Bạn không để lại bình luận chi tiết)";
 
-  modal.style.display = "flex";
+  modal.classList.add("is-open");
 }
 
 function closeViewReviewModal() {
   const modal = document.getElementById("viewReviewModal");
-  if (modal) modal.style.display = "none";
+  if (modal) modal.classList.remove("is-open");
 }
 
 function submitReview(e) {
@@ -236,12 +286,12 @@ function openRefundModal(datSanId, tenSan, giaTien) {
   document.getElementById("refund_so_tien").textContent =
     parseInt(giaTien, 10).toLocaleString("vi-VN") + " đ";
   const modal = document.getElementById("refundModal");
-  if (modal) modal.style.display = "flex";
+  if (modal) modal.classList.add("is-open");
 }
 
 function closeRefundModal() {
   const modal = document.getElementById("refundModal");
-  if (modal) modal.style.display = "none";
+  if (modal) modal.classList.remove("is-open");
   const form = document.getElementById("refundForm");
   if (form) form.reset();
 }

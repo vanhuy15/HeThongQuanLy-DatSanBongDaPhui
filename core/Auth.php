@@ -38,7 +38,7 @@ class Auth {
             if (!headers_sent()) {
                 header("Location: " . $target);
             } else {
-                echo "<script>window.location.href='" . htmlspecialchars($target, ENT_QUOTES) . "';</script>";
+                echo '<meta http-equiv="refresh" content="0;url=' . htmlspecialchars($target, ENT_QUOTES, 'UTF-8') . '">';
             }
             exit();
         }
@@ -51,7 +51,7 @@ class Auth {
             if (!headers_sent()) {
                 header("Location: " . $target);
             } else {
-                echo "<script>window.location.href='" . htmlspecialchars($target, ENT_QUOTES) . "';</script>";
+                echo '<meta http-equiv="refresh" content="0;url=' . htmlspecialchars($target, ENT_QUOTES, 'UTF-8') . '">';
             }
             exit();
         }

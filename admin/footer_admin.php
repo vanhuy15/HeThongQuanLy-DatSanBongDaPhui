@@ -1,6 +1,6 @@
 </main> 
 <footer class="admin-footer">
-            <div class="footer-content" style="justify-content: center;">
+            <div class="footer-content is-centered">
                 <div class="copyright">
                     <p>&copy; <?php echo date('Y'); ?> Quản lý Sân Bóng</p>
                 </div>
@@ -17,6 +17,7 @@
     <script src="/quanlysanbong/admin/js/toast.js"></script>
     <script src="/quanlysanbong/admin/js/table.js"></script>
     <script src="/quanlysanbong/admin/js/charts.js"></script>
+    <script src="/quanlysanbong/admin/js/datsan.js"></script>
     <script src="/quanlysanbong/admin/main_admin.js"></script>
 </body>
 

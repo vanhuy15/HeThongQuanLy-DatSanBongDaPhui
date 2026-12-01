@@ -33,7 +33,14 @@ document.addEventListener("DOMContentLoaded", function () {
   // 5. Khung gio auto end time
   setupKhungGioAutoCalc();
 
-  // 6. Global outside click handler for dropdowns
+  // 6. Header & shared helpers (CSP-safe bindings without inline handlers)
+  initAdminHeaderActions();
+  initAdminImageFallbacks();
+  initAdminDynamicWidths();
+  initAdminConfirmNative();
+  initAdminFormHelpers();
+
+  // 7. Global outside click handler for dropdowns
   document.addEventListener("click", function (e) {
     const notifMenu = document.getElementById("notifDropdownMenu");
     if (notifMenu && !notifMenu.contains(e.target) && !e.target.closest("#notifBellBtn")) {
@@ -41,6 +48,99 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+function initAdminHeaderActions() {
+  const logoutBtn = document.getElementById("adminLogoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function (e) {
+      handleAdminLogout(e, this.href);
+    });
+  }
+
+  const bellBtn = document.getElementById("notifBellBtn");
+  if (bellBtn) {
+    bellBtn.addEventListener("click", toggleNotifDropdown);
+  }
+
+  const markAllBtn = document.getElementById("markAllAdminNotifsBtn");
+  if (markAllBtn) {
+    markAllBtn.addEventListener("click", markAllAdminNotificationsRead);
+  }
+}
+
+function initAdminImageFallbacks() {
+  document.addEventListener(
+    "error",
+    function (e) {
+      const target = e.target;
+      if (!target || target.tagName !== "IMG") return;
+
+      if (target.dataset.hideOnError === "1") {
+        target.classList.add("is-hidden");
+        if (target.nextElementSibling) {
+          target.nextElementSibling.classList.remove("is-hidden");
+        }
+        return;
+      }
+
+      if (target.dataset.fallbackSrc) {
+        const fallback = target.dataset.fallbackSrc;
+        if (target.dataset.fallbackApplied !== "1") {
+          target.dataset.fallbackApplied = "1";
+          target.src = fallback;
+        }
+      }
+    },
+    true
+  );
+}
+
+function initAdminFormHelpers() {
+  document.querySelectorAll("[data-toggle-add-pitch]").forEach(function (btn) {
+    btn.addEventListener("click", toggleAddForm);
+  });
+
+  const loaiSanSelect = document.getElementById("loai_san");
+  if (loaiSanSelect && document.getElementById("quyTacGhepBox")) {
+    loaiSanSelect.addEventListener("change", function () {
+      toggleQuyTacGhep(this.value);
+    });
+  }
+
+  document.querySelectorAll("select[data-auto-submit]").forEach(function (sel) {
+    sel.addEventListener("change", function () {
+      if (this.form) this.form.submit();
+    });
+  });
+}
+
+function initAdminDynamicWidths() {
+  document.querySelectorAll("[data-width-pct]").forEach(function (el) {
+    const pct = parseFloat(el.dataset.widthPct);
+    if (!isNaN(pct)) {
+      el.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+  });
+}
+
+function initAdminConfirmNative() {
+  document.addEventListener("click", function (e) {
+    const el = e.target.closest("a[data-confirm-native], button[data-confirm-native]");
+    if (!el) return;
+    if (!confirm(el.dataset.confirmNative)) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    if (form && form.matches && form.matches("form[data-confirm-native]")) {
+      if (!confirm(form.dataset.confirmNative)) {
+        e.preventDefault();
+      }
+    }
+  });
+}
 
 /**
  * Admin Logout confirmation
@@ -69,7 +169,7 @@ function toggleNotifDropdown(e) {
 function markAllAdminNotificationsRead(e) {
   if (e) e.stopPropagation();
   const badge = document.getElementById("adminNotifBadge");
-  if (badge) badge.style.display = "none";
+  if (badge) badge.classList.add("is-hidden");
   document.querySelectorAll(".notification-item.unread").forEach(function (item) {
     item.classList.remove("unread");
   });
@@ -81,11 +181,10 @@ function markAllAdminNotificationsRead(e) {
 function toggleAddForm() {
   const container = document.getElementById("addPitchFormContainer");
   if (!container) return;
-  if (container.style.display === "none" || container.style.display === "") {
-    container.style.display = "block";
+  const shouldOpen = container.classList.contains("is-hidden");
+  container.classList.toggle("is-hidden", !shouldOpen);
+  if (shouldOpen) {
     container.scrollIntoView({ behavior: "smooth" });
-  } else {
-    container.style.display = "none";
   }
 }
 
@@ -95,7 +194,7 @@ function toggleAddForm() {
 function toggleQuyTacGhep(val) {
   const box = document.getElementById("quyTacGhepBox");
   if (box) {
-    box.style.display = val === "san_5_7" ? "block" : "none";
+    box.classList.toggle("is-hidden", val !== "san_5_7");
   }
 }
 

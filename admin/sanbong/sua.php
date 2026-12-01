@@ -88,20 +88,20 @@ $img_src = file_exists($server_image_path) ? ($browser_image_path . '?v=' . time
 </div>
 
 <?php if ($success): ?>
-    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-success">
+        <i class="fas fa-check-circle"></i>
         <span><?php echo $success; ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($error): ?>
-    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #b91c1c; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-exclamation-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-error">
+        <i class="fas fa-exclamation-circle"></i>
         <span><?php echo htmlspecialchars($error); ?></span>
     </div>
 <?php endif; ?>
 
-<div class="admin-form-card" style="max-width: 920px; margin: 0 auto; padding: 32px 36px;">
+<div class="admin-form-card is-medium">
     <form method="POST" action="sua.php?id=<?php echo $san_id; ?>" enctype="multipart/form-data">
         <?php echo function_exists("csrf_field") ? csrf_field() : ""; ?>
         
@@ -112,7 +112,7 @@ $img_src = file_exists($server_image_path) ? ($browser_image_path . '?v=' . time
             </div>
             <div class="form-col">
                 <label class="form-label">Loại hình sân (*)</label>
-                <select id="loai_san" name="loai_san" class="form-control" onchange="toggleQuyTacGhep(this.value)">
+                <select id="loai_san" name="loai_san" class="form-control">
                     <option value="san_5" <?php echo ($san['loai_san'] == 'san_5') ? 'selected' : ''; ?>>Sân 5 (Chỉ cho thuê sân 5)</option>
                     <option value="san_7" <?php echo ($san['loai_san'] == 'san_7') ? 'selected' : ''; ?>>Sân 7 (Chỉ cho thuê sân 7)</option>
                     <option value="san_5_7" <?php echo ($san['loai_san'] == 'san_5_7') ? 'selected' : ''; ?>>Sân 5 &amp; 7 (Ghép linh hoạt)</option>
@@ -141,7 +141,7 @@ $img_src = file_exists($server_image_path) ? ($browser_image_path . '?v=' . time
                 <label class="form-label">Số lượng sân con (*)</label>
                 <input type="number" id="so_luong" name="so_luong" class="form-control" value="<?php echo $san['so_luong']; ?>" min="1" required>
             </div>
-            <div class="form-col" id="quyTacGhepBox" style="display: <?php echo ($san['loai_san'] == 'san_5_7') ? 'block' : 'none'; ?>;">
+            <div class="form-col quy-tac-ghep-col <?php echo ($san['loai_san'] == 'san_5_7') ? '' : 'is-hidden'; ?>" id="quyTacGhepBox">
                 <label class="form-label">Quy tắc ghép sân 7</label>
                 <select id="quy_tac_ghep" name="quy_tac_ghep" class="form-control">
                     <option value="3" <?php echo ($san['quy_tac_ghep'] == 3) ? 'selected' : ''; ?>>3 Sân 5 = 1 Sân 7 (Ghép A+B+C)</option>
@@ -152,16 +152,16 @@ $img_src = file_exists($server_image_path) ? ($browser_image_path . '?v=' . time
 
         <div class="form-group">
             <label class="form-label">Hình ảnh sân hiện tại</label>
-            <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 10px;">
-                <img src="<?php echo $img_src; ?>" alt="Ảnh sân" style="width: 120px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+            <div class="pitch-img-preview-row">
+                <img src="<?php echo $img_src; ?>" alt="Ảnh sân" class="pitch-img-preview">
                 <div>
                     <input type="file" id="hinh_anh" name="hinh_anh" class="form-control" accept="image/*">
-                    <span style="font-size: 0.78rem; color: var(--text-muted);">Chọn ảnh mới nếu muốn thay đổi ảnh đại diện.</span>
+                    <span class="pitch-img-hint">Chọn ảnh mới nếu muốn thay đổi ảnh đại diện.</span>
                 </div>
             </div>
         </div>
 
-        <div style="display: flex; gap: 12px; margin-top: 24px;">
+        <div class="form-actions-row">
             <button type="submit" class="btn-primary-modern">
                 Cập nhật thông tin sân
             </button>

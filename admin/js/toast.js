@@ -128,9 +128,9 @@ function initAdminRealtimeNotification() {
           if (badge) {
             if (currentCount > 0) {
               badge.textContent = currentCount > 99 ? '99+' : currentCount;
-              badge.style.display = 'flex';
+              badge.classList.remove('is-hidden');
             } else {
-              badge.style.display = 'none';
+              badge.classList.add('is-hidden');
             }
           }
         }

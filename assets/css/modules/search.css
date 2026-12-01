@@ -90,3 +90,130 @@
     border: 1.5px solid white;
 }
 
+.search-spinner {
+    display: none;
+    color: #0d9488;
+    margin-right: 8px;
+}
+
+.btn-clear-search {
+    display: none;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px;
+    margin-right: 4px;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+.btn-clear-search.is-visible {
+    display: flex;
+}
+.btn-clear-search:hover {
+    color: #475569;
+}
+
+.search-divider {
+    width: 1px;
+    height: 20px;
+    background: #e2e8f0;
+    margin: 0 6px 0 2px;
+}
+
+.filter-panel {
+    display: none;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.filter-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.filter-panel-col {
+    min-width: 0;
+}
+
+.filter-panel-label {
+    display: block;
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.88rem;
+    margin-bottom: 0.65rem;
+}
+
+.filter-pills-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.price-range-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.price-range-input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.price-range-sep {
+    color: #9ca3af;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.filter-panel-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f3f4f6;
+}
+
+.btn-reset-filters {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.2s;
+}
+.btn-reset-filters:hover {
+    opacity: 0.8;
+}
+
+.is-hidden {
+    display: none !important;
+}
+

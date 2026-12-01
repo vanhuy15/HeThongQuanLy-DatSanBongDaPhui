@@ -223,4 +223,8 @@ input::-ms-clear {
 
 /* Utils */
 .error { color: #dc2626; background: #fee2e2; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #fecaca; text-align: left;}
-.success-box { color: #16a34a; background: #dcfce7; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #bbf7d0; text-align: left;}
+.success-box { color: #047857; background: #ecfdf5; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid #a7f3d0; text-align: left; display: flex; align-items: center; gap: 0.5rem; }
+.success-box i { font-size: 1.2rem; }
+.reset-invalid-box { text-align: center; padding: 1rem 0; }
+.reset-invalid-text { color: #ef4444; margin-bottom: 1rem; }
+.btn-auth.btn-auth-inline { display: inline-block; text-decoration: none; }

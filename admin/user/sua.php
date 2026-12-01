@@ -91,21 +91,21 @@ $user = $stmt->get_result()->fetch_assoc();
 </div>
 
 <?php if ($success): ?>
-    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-success">
+        <i class="fas fa-check-circle"></i>
         <span><?php echo $success; ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($error): ?>
-    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #b91c1c; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-exclamation-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-error">
+        <i class="fas fa-exclamation-circle"></i>
         <span><?php echo htmlspecialchars($error); ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($user): ?>
-    <div class="admin-form-card" style="max-width: 680px; margin: 0 auto;">
+    <div class="admin-form-card is-narrow">
         <form method="POST" action="sua.php?id=<?php echo $nguoi_dung_id; ?>">
             <?php echo function_exists("csrf_field") ? csrf_field() : ""; ?>
             
@@ -125,17 +125,17 @@ $user = $stmt->get_result()->fetch_assoc();
                 </div>
             </div>
 
-            <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: var(--radius-md); padding: 18px; margin: 20px 0;">
-                <label class="form-label" style="color: #b45309;">
+            <div class="reset-pass-box">
+                <label class="form-label reset-pass-label">
                     Đặt lại mật khẩu mới cho khách
                 </label>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+                <p class="reset-pass-hint">
                     Chỉ nhập vào ô dưới đây nếu khách hàng yêu cầu reset mật khẩu. Để trống nếu giữ nguyên.
                 </p>
-                <input type="text" name="new_password" placeholder="Nhập mật khẩu mới (VD: 123456)" class="form-control" style="background: #ffffff;">
+                <input type="text" name="new_password" placeholder="Nhập mật khẩu mới (VD: 123456)" class="form-control is-white">
             </div>
 
-            <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <div class="form-actions-row">
                 <button type="submit" class="btn-primary-modern">
                     Cập Nhật Thông Tin
                 </button>

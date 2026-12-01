@@ -219,4 +219,22 @@
 .pd-sidebar-fact:last-child { border-bottom: none; }
 .pd-sidebar-fact .key { color: #94a3b8; }
 .pd-sidebar-fact .val { font-weight: 700; color: #334155; }
+.pd-sidebar-fact .val.val-star { color: #f59e0b; }
+.pd-sidebar-fact .val.val-price { color: var(--primary-color); }
+
+.pd-stars { color: #f59e0b; }
+.pd-stars-md { font-size: 0.85rem; }
+.pd-stars-lg { font-size: 1.05rem; }
+.pd-stars-sm { font-size: 0.82rem; }
+.pd-no-rating { font-size: 0.83rem; color: #94a3b8; }
+.pd-pin-icon { color: #ef4444; }
+.pd-price-contact { font-size: 1rem; color: #94a3b8; }
+.btn-maps-outline .pd-maps-icon { width: 18px; height: 18px; object-fit: contain; display: block; }
+.gio-dash { color: #94a3b8; font-weight: 600; }
+.gio-sub-label { font-size: 0.75rem; font-weight: 400; color: #94a3b8; }
+.gio-empty { color: #94a3b8; text-align: center; padding: 1rem 0; font-size: 0.9rem; }
+.pd-section-count { margin-left: auto; font-size: 0.82rem; font-weight: 500; color: #94a3b8; }
+.rv-text.is-empty { font-style: italic; color: #cbd5e1; }
+.pd-pagi a i { font-size: 0.75rem; }
+.pd-pagi .pagination-ellipsis { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 32px; color: #94a3b8; font-weight: 700; font-size: 0.85rem; user-select: none; }
 

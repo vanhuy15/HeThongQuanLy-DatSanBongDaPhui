@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Hệ thống đặt sân bóng đá trực tuyến đã sẵn sàng!');
 
+    initImageFallbacks();
+    initDynamicProgressBars();
     animateCards();
     setupPaymentMethod();
     setupSmoothScroll();
@@ -14,6 +16,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (document.querySelector('.lichsu-table')) setupLichSuPage();
 });
+
+function initImageFallbacks() {
+    document.addEventListener('error', function(e) {
+        const img = e.target;
+        if (img && img.tagName === 'IMG' && img.dataset.fallbackSrc && !img.dataset.fallbackApplied) {
+            img.dataset.fallbackApplied = '1';
+            img.src = img.dataset.fallbackSrc;
+        }
+    }, true);
+}
+
+function initDynamicProgressBars() {
+    document.querySelectorAll('[data-width-pct]').forEach(function(el) {
+        const pct = parseFloat(el.dataset.widthPct);
+        if (!Number.isNaN(pct)) {
+            el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+        }
+    });
+}
 
 function animateCards() {
     const cards = document.querySelectorAll('.san-card, .san-item');
@@ -211,6 +232,13 @@ function initNotificationSystem() {
     const bellBtn = document.getElementById('notificationBellBtn');
     if (!bellBtn) return;
 
+    bellBtn.addEventListener('click', toggleNotificationDropdown);
+
+    const markAllBtn = document.getElementById('markAllNotificationsBtn');
+    if (markAllBtn) {
+        markAllBtn.addEventListener('click', markAllNotificationsRead);
+    }
+
     // Load initial notification count
     fetchNotificationData();
     setInterval(fetchNotificationData, 20000);
@@ -286,8 +314,10 @@ function fetchNotificationData() {
                 if (badge) {
                     if (data.unread_count > 0) {
                         badge.textContent = data.unread_count > 99 ? '99+' : data.unread_count;
+                        badge.classList.remove('is-hidden');
                         badge.style.display = 'flex';
                     } else {
+                        badge.classList.add('is-hidden');
                         badge.style.display = 'none';
                     }
                 }

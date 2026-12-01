@@ -115,17 +115,17 @@ $result = $stmt->get_result();
     </div>
     
     <div class="page-actions">
-        <form method="GET" action="index.php" style="display: flex; gap: 8px; align-items: center;">
+        <form method="GET" action="index.php" class="table-toolbar-filter">
             <input type="hidden" name="status" value="<?php echo htmlspecialchars($status_filter); ?>">
-            <div style="position: relative;">
+            <div class="filter-date-wrap">
                 <input type="date" name="date_filter" value="<?php echo htmlspecialchars($date_filter); ?>" min="<?php echo $min_date; ?>" 
-                       style="padding: 8px 14px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 0.88rem; outline: none; font-weight: 500; color: var(--text-heading);">
+                       class="filter-date-input">
             </div>
-            <button type="submit" class="btn-primary-modern" style="padding: 8px 14px; font-size: 0.85rem;">
+            <button type="submit" class="btn-primary-modern btn-filter-compact">
                 Lọc
             </button>
             <?php if (!empty($date_filter)): ?>
-                <a href="index.php?status=<?php echo htmlspecialchars($status_filter); ?>" class="btn-outline-modern" style="padding: 8px 12px; font-size: 0.85rem; color: #ef4444;" title="Xóa lọc ngày">
+                <a href="index.php?status=<?php echo htmlspecialchars($status_filter); ?>" class="btn-outline-modern btn-filter-clear" title="Xóa lọc ngày">
                     <i class="fas fa-times"></i>
                 </a>
             <?php endif; ?>
@@ -162,28 +162,28 @@ $result = $stmt->get_result();
     </div>
 
     <!-- BULK ACTIONS FLOATING BAR -->
-    <div id="bulkActionBar" style="display: none; background: #ffffff; color: #1e293b; padding: 12px 22px; border-radius: 12px; margin: 12px 16px; align-items: center; justify-content: space-between; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08); animation: fadeIn 0.2s ease;">
-        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span style="font-weight: 600; font-size: 0.92rem; color: #334155;">Đã chọn: <strong id="bulkSelectedCount" style="color: #0f766e; background: #ccfbf1; padding: 3px 12px; border-radius: 20px; font-size: 0.95rem; font-weight: 700; margin-left: 2px;">0</strong> đơn</span>
-            <span id="bulkNoActionHint" style="display: none; font-size: 0.84rem; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; font-weight: 500;">
+    <div id="bulkActionBar" class="bulk-action-bar">
+        <div class="bulk-bar-left">
+            <span class="bulk-bar-label">Đã chọn: <strong id="bulkSelectedCount" class="bulk-selected-count">0</strong> đơn</span>
+            <span id="bulkNoActionHint" class="bulk-no-action-hint">
                 <i class="fas fa-info-circle"></i> Đơn Chờ hoàn tiền cần quét QR hoàn tiền từng đơn riêng lẻ.
             </span>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" id="btnBulkApprove" onclick="submitBulkAction('xacnhan_all')" style="display: none; background: #0d9488; color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);">
+        <div class="bulk-bar-actions">
+            <button type="button" id="btnBulkApprove" data-bulk-action="xacnhan_all" class="btn-bulk btn-bulk-approve">
                 Duyệt (0 đơn chờ)
             </button>
-            <button type="button" id="btnBulkCancel" onclick="submitBulkAction('huy_all')" style="display: none; background: #e11d48; color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);">
+            <button type="button" id="btnBulkCancel" data-bulk-action="huy_all" class="btn-bulk btn-bulk-cancel">
                 Hủy / Chuyển hoàn (0 đơn)
             </button>
-            <button type="button" id="btnBulkDelete" onclick="submitBulkAction('xoa_all')" style="display: none; background: #475569; color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(71, 85, 105, 0.25);">
+            <button type="button" id="btnBulkDelete" data-bulk-action="xoa_all" class="btn-bulk btn-bulk-delete">
                 <i class="fas fa-trash-alt"></i> Xóa đơn cũ (0)
             </button>
         </div>
     </div>
 
     <!-- FORM SUBMIT HÀNG LOẠT (ẨN) -->
-    <form id="bulkActionForm" method="POST" action="capnhat.php" style="display:none;">
+    <form id="bulkActionForm" method="POST" action="capnhat.php" class="is-hidden">
         <?php echo function_exists('csrf_field') ? csrf_field() : ''; ?>
         <input type="hidden" name="bulk_action" id="bulkActionInput" value="">
         <input type="hidden" name="status_return" value="<?php echo htmlspecialchars($status_filter); ?>">
@@ -195,8 +195,8 @@ $result = $stmt->get_result();
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th style="width: 38px; text-align: center;">
-                        <input type="checkbox" id="selectAllBookings" onclick="toggleSelectAllBookings(this)" title="Chọn tất cả">
+                    <th class="th-w-38">
+                        <input type="checkbox" id="selectAllBookings" title="Chọn tất cả">
                     </th>
                     <th>MÃ ĐƠN</th>
                     <th>KHÁCH HÀNG</th>
@@ -204,7 +204,7 @@ $result = $stmt->get_result();
                     <th>GIỜ ĐÁ</th>
                     <th>SỐ TIỀN</th>
                     <th>TRẠNG THÁI</th>
-                    <th style="text-align: center;">THAO TÁC</th>
+                    <th class="col-center">THAO TÁC</th>
                 </tr>
             </thead>
             <tbody>
@@ -218,18 +218,18 @@ $result = $stmt->get_result();
                     ?>
                     <tr>
                         <!-- Checkbox chọn đơn -->
-                        <td style="text-align: center; vertical-align: middle;">
+                        <td class="cell-center-middle">
                             <input type="checkbox" name="booking_ids[]"
                                    value="<?php echo $row['dat_san_id']; ?>"
                                    data-status="<?php echo htmlspecialchars($row['trang_thai']); ?>"
                                    data-payment="<?php echo htmlspecialchars($row['phuong_thuc'] ?? 'tien_mat'); ?>"
-                                   class="booking-item-check" onchange="updateBulkActionUI()">
+                                   class="booking-item-check">
                         </td>
 
                         <!-- Mã Đơn -->
                         <td>
-                            <strong style="color: var(--text-heading); font-size: 0.92rem;">#PM-<?php echo $row['dat_san_id']; ?></strong>
-                            <div style="font-size: 0.75rem; color: var(--text-muted);">
+                            <strong class="booking-code-strong">#PM-<?php echo $row['dat_san_id']; ?></strong>
+                            <div class="booking-sub-date">
                                 <?php echo date("d/m/Y", strtotime($row['ngay_dat'])); ?>
                             </div>
                         </td>
@@ -249,21 +249,21 @@ $result = $stmt->get_result();
 
                         <!-- Thông tin sân con -->
                         <td>
-                            <strong style="color: var(--text-heading);"><?php echo htmlspecialchars($row['ten_san']); ?></strong>
+                            <strong class="booking-pitch-strong"><?php echo htmlspecialchars($row['ten_san']); ?></strong>
                             <?php if(!empty($row['ten_san_con'])): ?>
                                 <br><span class="pitch-sub-badge">Sân: <?php echo htmlspecialchars($row['ten_san_con']); ?></span>
                             <?php endif; ?>
                             <?php if ($row['loai_san_dat'] === 'san_7'): ?>
-                                <span style="background: #e6f4f2; color: #007a64; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px;">Sân 7</span>
+                                <span class="san7-pill">Sân 7</span>
                             <?php endif; ?>
                         </td>
 
                         <!-- Giờ đá -->
                         <td>
-                            <div style="font-weight: 700; color: var(--text-heading); font-size: 0.92rem;">
+                            <div class="booking-slot-time">
                                 <?php echo date("H:i", strtotime($row['gio_bat_dau'])) . ' - ' . date("H:i", strtotime($row['gio_ket_thuc'])); ?>
                             </div>
-                            <span style="font-size: 0.8rem; color: var(--text-muted);">
+                            <span class="booking-slot-date">
                                 <?php echo date("d/m/Y", strtotime($row['ngay_dat'])); ?>
                             </span>
                         </td>
@@ -305,25 +305,25 @@ $result = $stmt->get_result();
                                 $is_expired_hold = ($row['thong_tin_hoan_tien'] === 'expired_hold_10m' || (empty($row['phuong_thuc']) && empty($row['tt_trang_thai'])));
                                 echo '<span class="badge badge-huy"><span class="badge-dot"></span> ' . htmlspecialchars($row['trang_thai']) . '</span>';
                                 if ($is_expired_hold) {
-                                    echo '<span style="font-size: 0.72rem; color: #94a3b8; display: block; margin-top: 3px; font-weight: 500;">(Hết hạn 10p)</span>';
+                                    echo '<span class="expired-hold-note">(Hết hạn 10p)</span>';
                                 }
                             }
                             ?>
                         </td>
                         
                         <!-- Thao tác -->
-                        <td style="text-align: center;">
-                            <div class="action-buttons-group" style="justify-content: center;">
+                        <td class="col-center">
+                            <div class="action-buttons-group is-centered">
                                 <?php if($row['trang_thai'] == 'Chờ xác nhận'): ?>
                                     <?php if ($is_match_past): ?>
-                                        <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy đơn quá hạn duyệt" onclick="return confirm('Hủy đơn đã quá giờ thi đấu này?');">
+                                        <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy đơn quá hạn duyệt" data-confirm-native="Hủy đơn đã quá giờ thi đấu này?">
                                             <i class="fas fa-times"></i>
                                         </a>
                                     <?php else: ?>
                                         <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=xacnhan&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-accept" title="Duyệt đơn này">
                                             <i class="fas fa-check"></i>
                                         </a>
-                                        <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy đơn" onclick="return confirm('Hủy đơn đặt sân này?');">
+                                        <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy đơn" data-confirm-native="Hủy đơn đặt sân này?">
                                             <i class="fas fa-times"></i>
                                         </a>
                                     <?php endif; ?>
@@ -331,30 +331,30 @@ $result = $stmt->get_result();
                                 <?php elseif($row['trang_thai'] == 'Đã xác nhận'): ?>
                                     <?php if ($row['phuong_thuc'] == 'tien_mat'): ?>
                                         <?php if (!$is_match_past): ?>
-                                            <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy sân trước giờ đá" onclick="return confirm('Hủy lịch đặt sân này?');">
+                                            <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy sân trước giờ đá" data-confirm-native="Hủy lịch đặt sân này?">
                                                 <i class="fas fa-ban"></i>
                                             </a>
                                         <?php else: ?>
                                             <?php if ($row['tt_trang_thai'] == 'da_thanh_toan'): ?>
-                                                <span style="color:#10b981; font-size:11px; font-weight:700; background:#ecfdf5; padding:4px 8px; border-radius:6px;">
+                                                <span class="cash-collected-badge">
                                                     Đã thu
                                                 </span>
                                             <?php else: ?>
                                                 <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=thutien_mat&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-accept" title="Thu tiền mặt">
                                                     <i class="fas fa-hand-holding-usd"></i>
                                                 </a>
-                                                <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=khach_bung_san&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Báo bùng sân" onclick="return confirm('Báo cáo khách hàng bùng sân? Sẽ trừ điểm uy tín.');">
+                                                <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=khach_bung_san&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Báo bùng sân" data-confirm-native="Báo cáo khách hàng bùng sân? Sẽ trừ điểm uy tín.">
                                                     <i class="fas fa-user-slash"></i>
                                                 </a>
                                             <?php endif; ?>
                                         <?php endif; ?>
                                     <?php else: ?>
                                         <?php if (!$is_match_past): ?>
-                                            <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy đơn đã chốt" onclick="return confirm('Hủy đơn đã chốt? (Nếu khách đã CK cần hoàn tiền qua mục Hoàn Tiền)');">
+                                            <a href="capnhat.php?id=<?php echo $row['dat_san_id']; ?>&action=huy&status_return=<?php echo $status_filter; ?>" class="btn-action-icon btn-cancel" title="Hủy đơn đã chốt" data-confirm-native="Hủy đơn đã chốt? (Nếu khách đã CK cần hoàn tiền qua mục Hoàn Tiền)">
                                                 <i class="fas fa-ban"></i>
                                             </a>
                                         <?php else: ?>
-                                            <span style="color:#64748b; font-size:11px; font-weight:600;">Đã đá xong</span>
+                                            <span class="match-done-note">Đã đá xong</span>
                                         <?php endif; ?>
                                     <?php endif; ?>
 
@@ -368,23 +368,23 @@ $result = $stmt->get_result();
                                         $has_bank_info = (!empty($rf_stk) && $rf_stk !== 'Chưa cung cấp');
                                     ?>
                                     <?php if ($has_bank_info): ?>
-                                        <button type="button" class="btn-action-icon btn-refund" onclick="openAdminRefundQR(<?php echo $row['dat_san_id']; ?>, '<?php echo addslashes($rf_bank); ?>', '<?php echo addslashes($rf_stk); ?>', '<?php echo addslashes($rf_name); ?>', <?php echo $rf_amt; ?>, '<?php echo $status_filter; ?>')" title="Quét mã VietQR hoàn tiền cho khách">
+                                        <button type="button" class="btn-action-icon btn-refund" data-open-refund-qr data-booking-id="<?php echo (int)$row['dat_san_id']; ?>" data-bank="<?php echo htmlspecialchars($rf_bank); ?>" data-stk="<?php echo htmlspecialchars($rf_stk); ?>" data-name="<?php echo htmlspecialchars($rf_name); ?>" data-amount="<?php echo $rf_amt; ?>" data-status-return="<?php echo htmlspecialchars($status_filter); ?>" title="Quét mã VietQR hoàn tiền cho khách">
                                             <i class="fas fa-qrcode"></i>
                                         </button>
                                     <?php else: ?>
-                                        <a href="tel:<?php echo htmlspecialchars($row['sdt']); ?>" class="btn-action-icon btn-refund" style="background: #fef2f2; color: #dc2626; border-color: #fecaca;" title="Quá hạn duyệt: Bấm gọi khách lấy STK hoàn tiền (SĐT: <?php echo htmlspecialchars($row['sdt']); ?>)">
+                                        <a href="tel:<?php echo htmlspecialchars($row['sdt']); ?>" class="btn-action-icon btn-refund btn-refund-warn" title="Quá hạn duyệt: Bấm gọi khách lấy STK hoàn tiền (SĐT: <?php echo htmlspecialchars($row['sdt']); ?>)">
                                             <i class="fas fa-phone-alt"></i>
                                         </a>
                                     <?php endif; ?>
 
                                 <?php elseif($row['trang_thai'] == 'Đã hoàn tiền'): ?>
-                                    <span style="color:#0284c7; font-size:12px; font-weight:700;">Đã hoàn</span>
+                                    <span class="refunded-note">Đã hoàn</span>
                                 <?php else: ?>
-                                    <form method="POST" action="xoa.php" style="display:inline;" onsubmit="return confirm('Xóa vĩnh viễn đơn này?');">
+                                    <form method="POST" action="xoa.php" class="inline-action-form" data-confirm-native="Xóa vĩnh viễn đơn này?">
                                         <?php echo function_exists('csrf_field') ? csrf_field() : ''; ?>
                                         <input type="hidden" name="id" value="<?php echo $row['dat_san_id']; ?>">
                                         <input type="hidden" name="status_return" value="<?php echo htmlspecialchars($status_filter); ?>">
-                                        <button type="submit" class="btn-action-icon btn-cancel" title="Xóa lịch sử" style="background:none; border:none; cursor:pointer; padding:0;">
+                                        <button type="submit" class="btn-action-icon btn-cancel btn-icon-reset" title="Xóa lịch sử">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
@@ -395,9 +395,9 @@ $result = $stmt->get_result();
                     <?php endwhile; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="8" style="padding: 50px 20px; text-align: center; color: var(--text-muted);">
-                            <i class="far fa-folder-open" style="font-size: 2.5rem; color: #cbd5e1; margin-bottom: 12px; display: block;"></i>
-                            <p style="font-weight: 500; font-size: 0.95rem;">Không có đơn đặt sân nào phù hợp với bộ lọc</p>
+                        <td colspan="8" class="admin-empty-td">
+                            <i class="far fa-folder-open admin-empty-icon"></i>
+                            <p class="admin-empty-text">Không có đơn đặt sân nào phù hợp với bộ lọc</p>
                         </td>
                     </tr>
                 <?php endif; ?>
@@ -407,19 +407,19 @@ $result = $stmt->get_result();
 
     <!-- PAGINATION -->
     <?php if ($tong_so_trang > 1) : ?>
-        <div style="padding: 16px 24px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-            <div style="font-size: 0.85rem; color: var(--text-muted);">
+        <div class="admin-table-footer">
+            <div class="admin-pagination-info">
                 Hiển thị <strong><?php echo min(($offset + 1), $total_records); ?> - <?php echo min(($offset + $so_luong_moi_trang), $total_records); ?></strong> trong số <strong><?php echo $total_records; ?></strong> đơn
             </div>
             
-            <div class="admin-pagination-box" style="margin-top: 0;">
+            <div class="admin-pagination-box no-mt">
                 <?php 
                     $page_params = "status=" . urlencode($status_filter) . (!empty($date_filter) ? '&date_filter='.urlencode($date_filter) : '');
                     $pagination_range = function_exists('get_pagination_range') ? get_pagination_range($trang_hien_tai, $tong_so_trang, 1) : range(1, $tong_so_trang);
                 ?>
                 <?php if ($trang_hien_tai > 1): ?>
                     <a href="index.php?<?php echo $page_params; ?>&page=<?php echo $trang_hien_tai - 1; ?>" class="admin-page-btn" title="Trang trước">
-                        <i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-left"></i>
                     </a>
                 <?php endif; ?>
 
@@ -436,7 +436,7 @@ $result = $stmt->get_result();
 
                 <?php if ($trang_hien_tai < $tong_so_trang): ?>
                     <a href="index.php?<?php echo $page_params; ?>&page=<?php echo $trang_hien_tai + 1; ?>" class="admin-page-btn" title="Trang sau">
-                        <i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-right"></i>
                     </a>
                 <?php endif; ?>
             </div>
@@ -445,155 +445,35 @@ $result = $stmt->get_result();
 </div>
 
 <!-- Modal Admin Quét QR Hoàn tiền -->
-<div id="adminRefundModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; justify-content:center; align-items:center; backdrop-filter:blur(4px);">
-    <div style="background:white; border-radius:16px; width:90%; max-width:440px; padding:25px; text-align:center; box-shadow:0 25px 50px rgba(0,0,0,0.3); animation:fadeIn 0.25s ease;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
-            <h3 style="margin:0; font-size:1.15rem; color:#1e293b;">
+<div id="adminRefundModal" class="admin-modal-backdrop is-dark">
+    <div class="refund-qr-box">
+        <div class="refund-qr-head">
+            <h3>
                 Quét mã VietQR hoàn tiền cho khách
             </h3>
-            <button type="button" onclick="closeAdminRefundQR()" style="background:none; border:none; font-size:1.3rem; color:#94a3b8; cursor:pointer;">&times;</button>
+            <button type="button" data-close-refund-qr class="refund-qr-close">&times;</button>
         </div>
 
-        <div style="background:#f8fafc; border:1.5px dashed #cbd5e1; border-radius:12px; padding:15px; margin-bottom:15px;">
-            <img id="admin_qr_img" src="" alt="Mã VietQR hoàn tiền" style="width:100%; max-width:280px; height:auto; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
-            <p style="margin:8px 0 0 0; font-size:0.85rem; color:#64748b;">Mở ứng dụng Ngân hàng để quét mã chuyển tiền hoàn</p>
+        <div class="refund-qr-preview">
+            <img id="admin_qr_img" src="" alt="Mã VietQR hoàn tiền" class="refund-qr-img">
+            <p class="refund-qr-hint">Mở ứng dụng Ngân hàng để quét mã chuyển tiền hoàn</p>
         </div>
 
-        <div style="text-align:left; background:#f1f5f9; border-radius:8px; padding:12px; margin-bottom:20px; font-size:0.9rem; line-height:1.6;">
-            <div><strong>Ngân hàng:</strong> <span id="admin_qr_bank" style="color:#6d28d9; font-weight:700;"></span></div>
-            <div><strong>Số tài khoản:</strong> <span id="admin_qr_stk" style="font-family:inherit; font-weight:700; color:#0284c7;"></span></div>
-            <div><strong>Chủ tài khoản:</strong> <span id="admin_qr_name" style="font-weight:700;"></span></div>
-            <div><strong>Số tiền hoàn:</strong> <span id="admin_qr_amt" style="font-weight:800; color:#047857;"></span></div>
+        <div class="refund-qr-details">
+            <div><strong>Ngân hàng:</strong> <span id="admin_qr_bank" class="refund-qr-bank"></span></div>
+            <div><strong>Số tài khoản:</strong> <span id="admin_qr_stk" class="refund-qr-stk"></span></div>
+            <div><strong>Chủ tài khoản:</strong> <span id="admin_qr_name" class="refund-qr-name"></span></div>
+            <div><strong>Số tiền hoàn:</strong> <span id="admin_qr_amt" class="refund-qr-amt"></span></div>
         </div>
 
-        <div style="display:flex; justify-content:space-between; gap:10px;">
-            <button type="button" onclick="closeAdminRefundQR()" style="padding:9px 18px; border:1px solid #cbd5e1; background:#f8fafc; border-radius:8px; font-weight:600; cursor:pointer; color:#64748b;">Đóng</button>
-            <a id="admin_confirm_refund_link" href="#" class="btn-primary-modern" style="background:#10b981; text-decoration:none;" onclick="return confirm('Xác nhận bạn ĐÃ chuyển tiền hoàn thành công cho khách? Đơn sẽ chuyển sang Đã Hủy.');">
+        <div class="refund-qr-actions">
+            <button type="button" data-close-refund-qr class="refund-qr-cancel">Đóng</button>
+            <a id="admin_confirm_refund_link" href="#" class="btn-primary-modern refund-qr-confirm" data-confirm-native="Xác nhận bạn ĐÃ chuyển tiền hoàn thành công cho khách? Đơn sẽ chuyển sang Đã Hủy.">
                 Đã chuyển tiền xong
             </a>
         </div>
     </div>
 </div>
-
-<script>
-function toggleSelectAllBookings(master) {
-    const checks = document.querySelectorAll('.booking-item-check');
-    checks.forEach(c => c.checked = master.checked);
-    updateBulkActionUI();
-}
-
-function getBulkStats(checks) {
-    let pendingCount = 0;
-    let cancellableCount = 0;
-    let vietqrRefundCount = 0;
-    let deletableCount = 0;
-
-    checks.forEach(c => {
-        const st = c.getAttribute('data-status') || '';
-        const pm = c.getAttribute('data-payment') || 'tien_mat';
-
-        if (st === 'Chờ xác nhận') pendingCount++;
-        if (['Chờ thanh toán', 'Chờ xác nhận', 'Đã xác nhận'].includes(st)) {
-            cancellableCount++;
-            if (pm === 'chuyen_khoan' && ['Chờ xác nhận', 'Đã xác nhận'].includes(st)) {
-                vietqrRefundCount++;
-            }
-        }
-        if (['Đã hủy', 'Đã hoàn tiền', 'Đã từ chối'].includes(st)) {
-            deletableCount++;
-        }
-    });
-
-    return { pendingCount, cancellableCount, vietqrRefundCount, deletableCount, total: checks.length };
-}
-
-function updateBulkActionUI() {
-    const checks = document.querySelectorAll('.booking-item-check:checked');
-    const bar = document.getElementById('bulkActionBar');
-    const countSpan = document.getElementById('bulkSelectedCount');
-    const btnApprove = document.getElementById('btnBulkApprove');
-    const btnCancel = document.getElementById('btnBulkCancel');
-    const btnDelete = document.getElementById('btnBulkDelete');
-    const hintSpan = document.getElementById('bulkNoActionHint');
-
-    if (checks.length === 0) {
-        bar.style.display = 'none';
-        const master = document.getElementById('selectAllBookings');
-        if (master) master.checked = false;
-        return;
-    }
-
-    const stats = getBulkStats(checks);
-    bar.style.display = 'flex';
-    countSpan.textContent = stats.total;
-
-    // 1. Nút Duyệt: Chỉ hiện khi có ít nhất 1 đơn 'Chờ xác nhận'
-    if (stats.pendingCount > 0) {
-        btnApprove.style.display = 'inline-block';
-        btnApprove.textContent = 'Duyệt (' + stats.pendingCount + ' đơn chờ)';
-    } else {
-        btnApprove.style.display = 'none';
-    }
-
-    // 2. Nút Hủy / Chuyển hoàn: Chỉ hiện khi có đơn chưa kết thúc
-    if (stats.cancellableCount > 0) {
-        btnCancel.style.display = 'inline-block';
-        btnCancel.textContent = (stats.vietqrRefundCount > 0)
-            ? 'Hủy / Chuyển hoàn (' + stats.cancellableCount + ' đơn)'
-            : 'Hủy (' + stats.cancellableCount + ' đơn)';
-    } else {
-        btnCancel.style.display = 'none';
-    }
-
-    // 3. Nút Xóa đơn cũ: Chỉ hiện khi TẤT CẢ các đơn chọn đều đã kết thúc
-    if (stats.deletableCount === stats.total) {
-        btnDelete.style.display = 'inline-block';
-        btnDelete.innerHTML = '<i class="fas fa-trash-alt"></i> Xóa đơn cũ (' + stats.deletableCount + ')';
-    } else {
-        btnDelete.style.display = 'none';
-    }
-
-    // 4. Thông báo nếu không có thao tác hàng loạt nào hợp lệ (VD: toàn đơn Chờ hoàn tiền)
-    const hasAnyAction = (stats.pendingCount > 0 || stats.cancellableCount > 0 || stats.deletableCount === stats.total);
-    hintSpan.style.display = hasAnyAction ? 'none' : 'inline-block';
-}
-
-function submitBulkAction(actionType) {
-    const checks = document.querySelectorAll('.booking-item-check:checked');
-    if (checks.length === 0) {
-        alert('Vui lòng chọn ít nhất 1 đơn đặt sân!');
-        return;
-    }
-
-    const stats = getBulkStats(checks);
-    let msg = '';
-    if (actionType === 'xacnhan_all') {
-        msg = 'Bạn có chắc chắn muốn DUYỆT ' + stats.pendingCount + ' đơn đang chờ xác nhận?';
-    } else if (actionType === 'huy_all') {
-        msg = 'Bạn có chắc chắn muốn HỦY ' + stats.cancellableCount + ' đơn chưa hoàn tất và giải phóng slot?';
-        if (stats.vietqrRefundCount > 0) {
-            msg += '\n(Lưu ý: ' + stats.vietqrRefundCount + ' đơn đã chuyển khoản VietQR sẽ tự động chuyển sang "Chờ hoàn tiền" để bảo lưu quyền lợi khách hàng).';
-        }
-    } else if (actionType === 'xoa_all') {
-        msg = 'Bạn có chắc chắn muốn XÓA VĨNH VIỄN ' + stats.deletableCount + ' đơn đã kết thúc khỏi danh sách?';
-    }
-
-    if (!confirm(msg)) return;
-
-    const form = document.getElementById('bulkActionForm');
-    const container = document.getElementById('bulkIdsContainer');
-    document.getElementById('bulkActionInput').value = actionType;
-    container.innerHTML = '';
-    checks.forEach(c => {
-        const inp = document.createElement('input');
-        inp.type = 'hidden';
-        inp.name = 'booking_ids[]';
-        inp.value = c.value;
-        container.appendChild(inp);
-    });
-    form.submit();
-}
-</script>
 
 <?php 
 $stmt->close();

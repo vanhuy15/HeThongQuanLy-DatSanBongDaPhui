@@ -25,14 +25,14 @@ function isActive($expectedCtrl, $currentCtrl) {
         <div class="header-actions">
             <?php if(isset($_SESSION['nguoi_dung_id']) && $vai_tro === 'khach_hang'): ?>
                 <div class="nav-notification-item">
-                    <button type="button" class="btn-notification-bell" id="notificationBellBtn" onclick="toggleNotificationDropdown(event)" title="Thông báo">
+                    <button type="button" class="btn-notification-bell" id="notificationBellBtn" title="Thông báo">
                         <i class="far fa-bell"></i>
-                        <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+                        <span class="notification-badge is-hidden" id="notificationBadge">0</span>
                     </button>
                     <div class="notification-dropdown-menu" id="notificationDropdown">
                         <div class="notification-header">
-                            <div class="notif-title"><i class="fas fa-bell" style="color: var(--primary-color);"></i> Thông báo</div>
-                            <button type="button" class="btn-mark-all-read" onclick="markAllNotificationsRead(event)">Đã đọc tất cả</button>
+                            <div class="notif-title"><i class="fas fa-bell"></i> Thông báo</div>
+                            <button type="button" class="btn-mark-all-read" id="markAllNotificationsBtn">Đã đọc tất cả</button>
                         </div>
                         <div class="notification-list" id="notificationList">
                             <div class="notification-empty"><i class="fas fa-spinner fa-spin"></i> Đang tải thông báo...</div>
@@ -47,7 +47,7 @@ function isActive($expectedCtrl, $currentCtrl) {
                     $menuAvatar = !empty($_SESSION['avatar']) ? $_SESSION['avatar'] : 'images/avatar/default_avatar.svg';
                 ?>
                 <a href="index.php?controller=User&action=profile" class="user-profile-chip">
-                    <img src="<?php echo htmlspecialchars($menuAvatar); ?>" alt="Avatar" class="menu-user-avatar" id="menuUserAvatar" onerror="this.src='images/avatar/default_avatar.svg'">
+                    <img src="<?php echo htmlspecialchars($menuAvatar); ?>" alt="Avatar" class="menu-user-avatar" id="menuUserAvatar" data-fallback-src="images/avatar/default_avatar.svg">
                     <span class="username"><?php echo htmlspecialchars($_SESSION['ho_ten'] ?? 'Cá nhân'); ?></span>
                 </a>
                 

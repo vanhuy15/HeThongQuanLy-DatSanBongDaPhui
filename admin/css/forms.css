@@ -60,3 +60,72 @@ textarea.form-control {
     min-height: 80px;
 }
 
+.admin-form-card.is-narrow {
+    max-width: 680px;
+    margin: 0 auto;
+}
+.admin-form-card.is-medium {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 36px;
+}
+.form-card-heading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-heading);
+    margin-bottom: 18px;
+}
+.form-control.is-disabled {
+    background-color: #f1f5f9;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.form-control.is-white {
+    background: #ffffff;
+}
+.form-actions-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+.form-actions-row.is-compact {
+    margin-top: 14px;
+}
+.btn-submit-full {
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+.reset-pass-box {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin: 20px 0;
+}
+.reset-pass-label {
+    color: #b45309;
+}
+.reset-pass-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+.pitch-img-preview-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.pitch-img-preview {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+.pitch-img-hint {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+

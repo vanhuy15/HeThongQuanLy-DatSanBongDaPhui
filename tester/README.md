@@ -4,54 +4,33 @@
 
 ---
 
-## 📋 DANH SÁCH 14 CHỨC NĂNG CHUẨN
+## 📋 DANH SÁCH 8 CHỨC NĂNG TRỌNG TÂM (CHƯƠNG 2: FR1–FR8)
 
-1. Chức năng đăng kí/ đăng nhập/ đăng xuất
-2. Tìm kiếm và lọc sân
-3. Xem sân, tra cứu lịch và sơ đồ 2D
-4. Đặt sân và chống trùng
-5. Ghép sân 5 và 7 (khóa chéo)
-6. Thanh toán tiền mặt và VietQR
-7. Điểm uy tín và chế tài bùng sân
-8. Hủy đơn và hoàn tiền
-9. ADM Đăng nhập và phân quyền
-10. ADM Quản lí sân bóng và cấu hình ghép
-11. ADM Khung giờ và bảng giá
-12. ADM Quản lí đặt sân
-13. ADM Quản lí người dùng
-14. ADM Báo cáo doanh thu và thống kê
+| Mã | Tên chức năng | Phạm vi kiểm thử Chương 2 |
+| :---: | :--- | :--- |
+| **FR1** | Đăng ký / Đăng nhập / Đăng xuất | BVA (11) + DT (9) + CFG `register()` (12) = **32 ca** |
+| **FR2** | Đặt sân và Chống đặt trùng | BVA (8) + DT (6) + CFG `bookWithLock()` (5) = **19 ca** |
+| **FR3** | Ghép sân 5 và 7 | DT (4) + CFG `checkCompoundPitchConflict()` (5) = **9 ca** |
+| **FR4** | Thanh toán Tiền mặt và VietQR | BVA (5) + DT (5) + CFG chọn phương thức (5) = **15 ca** |
+| **FR5** | Điểm uy tín và Chế tài bùng sân | BVA (7) + DT (4) + CFG `updateReputation()` (2) = **13 ca** |
+| **FR6** | Hủy đơn và Hoàn tiền | BVA (8) + DT (5) + CFG `cancelBooking()` (10) = **23 ca** |
+| **FR7** | ADM Quản lý Đặt sân & Hoàn tiền | DT (6) + CFG `capnhat.php` (4) = **10 ca** |
+| **FR8** | ADM Báo cáo Doanh thu và Thống kê | BVA (3) + DT (5) + CFG báo cáo ngày (4) = **12 ca** |
+
+> *(Tổng cộng Chương 2: **133 ca kiểm thử** = 42 BVA [20 2P + 22 3P] + 44 luật Bảng quyết định + 47 đường cơ sở `WB01–WB47`; kết quả thực thi thủ công: **132 Đạt / 1 Không đạt [`WB36` — `BUG-01`]**, tỷ lệ **99.2%**. Các chức năng phụ trợ như Tìm kiếm/lọc sân, Xem lịch sơ đồ 2D, Quản lý sân/khung giờ/người dùng đóng vai trò bước chuẩn bị hoặc kiểm thử tự động mở rộng trong bộ công cụ bên dưới).*
 
 ---
 
-## 📝 KỊCH BẢN KIỂM THỬ 14 CHỨC NĂNG
+## 📝 KỊCH BẢN KIỂM THỬ 8 CHỨC NĂNG (FR1–FR8)
 
-Kiểm thử viên đăng ký tài khoản mới bằng số điện thoại Việt Nam hợp lệ, kiểm tra mật khẩu được mã hóa BCRYPT trong cơ sở dữ liệu. Tiến hành đăng nhập với tên đăng nhập phân biệt chính xác chữ hoa/thường bằng so sánh nhị phân BINARY (admin15 khác ADMIN15), xác nhận hệ thống cấp phát phiên và mã Anti-CSRF mới (64-hex). Cuối cùng, thực hiện đăng xuất để hủy phiên làm việc hoàn toàn và chặn truy cập lại qua nút quay lại của trình duyệt.
-
-Kiểm thử viên sử dụng thanh tìm kiếm thời gian thực Debounce để tra cứu sân bóng theo tên hoặc địa chỉ mà không cần bấm Enter. Đồng thời thao tác bộ lọc nâng cao theo quy mô (sân 5 hoặc sân 7) và thanh trượt khoảng giá thuê để xác nhận danh sách sân bóng được cập nhật động tức thì và lọc dữ liệu chính xác theo yêu cầu.
-
-Khi truy cập trang chi tiết sân bóng, kiểm thử viên kiểm tra bộ chọn ngày để xác nhận các ngày trong quá khứ bị vô hiệu hóa (giới hạn từ năm 2025) và dữ liệu lịch tải động mượt mà qua AJAX. Sơ đồ 2D trực quan hiển thị đúng 3 trạng thái màu: xanh (sân trống), vàng (đang giữ chỗ) và đỏ (đã đặt). Đồng thời xác minh khoảng đệm 5 phút chuẩn bị sân (Lead Time Buffer): các khung giờ đã trôi qua hoặc cách giờ bắt đầu dưới 5 phút tự động bị làm mờ xám và vô hiệu hóa nút đặt sân.
-
-Kiểm thử viên chọn khung giờ trống và đặt sân nhưng chưa thanh toán để xác nhận hệ thống chuyển ô sân sang màu vàng (giữ chỗ trong 10 phút). Nếu quá 10 phút chưa thanh toán, hệ thống tự động hủy đơn, lập tức giải phóng slot CSDL (released) về lại màu xanh cho người khác đặt và gửi thông báo chuông cho khách. Sử dụng công cụ giả lập gửi 2 yêu cầu đặt cùng 1 slot trong cùng 1 mili-giây để xác minh cơ chế khóa dòng SELECT ... FOR UPDATE chỉ cho phép duy nhất 1 đơn thành công, ngăn chặn tuyệt đối lỗi đặt trùng.
-
-Kiểm thử viên đặt thành công sân 7 để xác nhận hệ thống tự động khóa chéo cả 2 sân con 5A và 5B ở cùng khung giờ đó trên sơ đồ 2D (san_con_khoa = 'A,B') nhằm ngăn người khác đặt lẻ. Ngược lại, nếu sân 5A hoặc sân 5B đã có lịch đặt hoặc đang được giữ chỗ, hệ thống tự động vô hiệu hóa lựa chọn sân 7 tương ứng và từ chối mọi yêu cầu đặt gửi lên.
-
-Kiểm thử viên dùng các tài khoản khác nhau để xác nhận điều kiện: điểm uy tín từ 60 trở lên mới được chọn tiền mặt, dưới 60 điểm bắt buộc chuyển khoản. Khi chọn chuyển khoản, hệ thống sinh mã VietQR Napas 247 MB Bank tự điền STK, số tiền và nội dung DATSAN <id>, đồng thời ẩn nút xác nhận thủ công (chỉ hiện nút xác nhận ở tab tiền mặt). Khi quét thanh toán hoặc mô phỏng qua Webhook SePAY, hệ thống tự động nhận diện giao dịch, chuyển đơn sang Đã xác nhận, phát âm thanh thông báo và tự động chuyển hướng về trang lịch sử mà không cần admin duyệt tay.
-
-Kiểm thử viên xác nhận tài khoản được cộng +5 điểm uy tín khi hoàn thành trận đấu (dừng ở trần tối đa 100 điểm) và cộng +2 điểm khi gửi đánh giá 1-5 sao. Ngược lại, khi bị đánh dấu bùng sân, hệ thống trừ thẳng 25 điểm uy tín và tăng số lần vi phạm; nếu điểm tụt dưới 60 điểm sẽ khóa thanh toán tiền mặt, và dưới 40 điểm sẽ khóa hoàn toàn quyền đặt sân.
-
-Kiểm thử viên thao tác hủy đơn ở 3 mốc thời gian để kiểm tra bộ quy tắc phạt điểm: trước > 24h không trừ điểm, từ 12-24h trừ 5 điểm, và dưới 12h trừ 15 điểm uy tín. Đối với đơn chuyển khoản, hệ thống yêu cầu nhập đầy đủ STK nhận hoàn tiền trước khi hủy, lập tức giải phóng slot CSDL (released) để mở lại sân cho khách khác; đồng thời tự động chuyển các đơn VietQR chưa duyệt quá giờ thi đấu sang Chờ hoàn tiền để bảo lưu quyền lợi cho khách.
-
-Kiểm thử viên sử dụng tài khoản vãng lai chưa đăng nhập và tài khoản khách hàng thông thường để truy cập trực tiếp vào các đường dẫn quản trị (/admin/*). Hệ thống chặn đứng các truy cập trái phép này với mã lỗi 403 hoặc chuyển hướng đăng nhập, chỉ cho phép tài khoản có vai trò quản trị viên (admin) đăng nhập thành công vào trang quản trị.
-
-Quản trị viên thực hiện thêm mới, chỉnh sửa thông tin và xóa sân bóng, kiểm tra ràng buộc ngăn chặn xóa các sân đang có lịch đặt chưa hoàn thành. Đồng thời cấu hình quy tắc ghép sân 7 từ 2 sân con tương ứng, đảm bảo dữ liệu được lưu chính xác và áp dụng tức thì lên thuật toán khóa chéo ở giao diện đặt sân của khách.
-
-Kiểm thử viên quản lý danh mục khung giờ hoạt động, thiết lập mức giá riêng cho các khung giờ vàng cao điểm, cũng như giá thuê riêng cho sân 7 ghép và hệ số nhân. Sau đó đối chiếu lại giá hiển thị trên giao diện đặt sân ở các khung giờ khác nhau để đảm bảo hệ thống tính toán chính xác tổng tiền thuê sân.
-
-Trên bảng quản trị đặt sân đã được tối ưu giao diện tinh gọn, quản trị viên thực hiện duyệt đơn hợp lệ, từ chối đơn vi phạm để giải phóng lịch, xác nhận đã thu tiền mặt khi khách đến sân, và bấm báo bùng sân để kích hoạt trừ điểm phạt. Với các đơn yêu cầu hoàn tiền, hệ thống hiển thị mã VietQR chứa sẵn STK của khách để quản trị viên quét chuyển hoàn tiền nhanh chóng một chạm.
-
-Kiểm thử viên tra cứu thông tin khách hàng, xem chi tiết nhật ký biến động điểm uy tín để đảm bảo mọi lần cộng trừ điểm đều được ghi nhận minh bạch. Quản trị viên thực hiện điều chỉnh điểm thủ công kèm lý do xử lý, đồng thời kiểm tra tính năng khóa và mở khóa tài khoản để xác nhận tài khoản bị khóa lập tức mất quyền đăng nhập và đặt sân.
-
-Kiểm thử viên lọc số liệu doanh thu theo ngày, tuần, tháng (từ mốc 2025-01-01 trở đi) để kiểm tra độ chính xác của tổng doanh thu, số lượt đặt và tỷ lệ lấp đầy. Hệ thống chỉ ghi nhận doanh thu từ các đơn đã thanh toán hoặc hoàn thành, loại trừ đơn hủy/giữ chỗ, phân tách rõ tiền mặt và VietQR, đồng thời hỗ trợ xuất báo cáo doanh thu ra file Excel (`.xls` chuẩn UTF-8 BOM kèm hộp thoại xác nhận).
+- **FR1 — Đăng ký / Đăng nhập / Đăng xuất:** Kiểm tra dữ liệu đầu vào (tên đăng nhập 3–30 ký tự, mật khẩu $\ge 6$ ký tự, họ tên $\le 100$ ký tự, SĐT 10 chữ số đầu `03/05/07/08/09`, email hợp lệ), chống trùng tên/email/SĐT; đăng nhập phân biệt chính xác hoa/thường (`testuser` khác `TESTUSER`), chặn tài khoản `banned`, khóa tạm sau 5 lần sai trong 15 phút (`RateLimiter`), và hủy phiên hoàn toàn khi đăng xuất.
+- **FR2 — Đặt sân và Chống đặt trùng:** Kiểm tra 4 chốt chặn trong `DatSan::bookWithLock()` (điểm uy tín $\ge 40$, ngày đặt $\ge$ hôm nay và $\ge$ `2025-01-01`, khung giờ tồn tại, khoảng đệm chuẩn bị sân $> 300$ giây); cơ chế giữ chỗ 10 phút (`600` giây) tự hủy khi quá hạn và giải phóng `dat_san_slots` (`released`); khóa dòng `SELECT ... FOR UPDATE` + `UNIQUE KEY unique_active_slot (active_key)` khi 2 phiên đặt trùng slot.
+- **FR3 — Ghép sân 5 và 7:** Kiểm thử trên sân ghép đa năng (vd: `KING SPORT`, `san_id=9`, `quy_tac_ghep=2`, sân 7 hiển thị `Sân 7.1 (A+B)`): đặt sân 7 thành công khi cả hai sân con `A` và `B` trống và khóa chéo cả hai; từ chối nếu 1 trong 2 sân con bận, hoặc nếu sân 7 đã đặt thì chặn đặt lẻ `A`/`B`.
+- **FR4 — Thanh toán Tiền mặt và VietQR:** Điểm $\ge 60$ được chọn tiền mặt hoặc VietQR, điểm `40–59` khóa tiền mặt chỉ cho VietQR; kiểm tra sinh QR nội dung `DATSAN <id>` bằng đúng giá 1 slot (100% giá slot theo `khung_gio`), webhook chỉ xác nhận khi số tiền chuyển $\ge$ giá slot và xử lý lũy đẳng nếu gửi lại.
+- **FR5 — Điểm uy tín và Chế tài bùng sân:** Thang điểm `[0, 100]` (trần `LEAST(100, ...)`, sàn `GREATEST(0, ...)`): hoàn thành trận `+5` (qua `capnhat.php` khi trận đã kết thúc hoặc tự động qua `User::syncCompletedMatches()`), đánh giá 1–5 sao `+2` (chỉ lần đầu), bùng sân `-25` (admin ghi thủ công); điểm `< 40` chặn đặt sân, `< 60` khóa tiền mặt.
+- **FR6 — Hủy đơn và Hoàn tiền:** Kiểm tra mức phạt theo mốc giờ trước trận (`> 24h`: `0đ`; `12h–24h` kể cả đúng `12:00:00` và `24:00:00`: `-5đ`; `< 12h`: `-15đ`); đơn VietQR đã trả chuyển `Chờ hoàn tiền` (từ chối nếu thiếu thông tin STK hoàn tiền), đơn tiền mặt chuyển `Đã hủy`, giải phóng slot `released`; cron 2 phút (`scripts/cron_cleanup_slots.php`) tự chuyển đơn VietQR `Chờ xác nhận` quá giờ đá sang `Chờ hoàn tiền`. Ghi nhận `BUG-01` tại `WB36` (`cancelBooking()` trừ điểm trước khi kiểm tra thiếu STK).
+- **FR7 — ADM Quản lý Đặt sân & Hoàn tiền:** Kiểm tra phân quyền admin (khách thường bị chuyển hướng về trang chủ), rẽ nhánh `$action` trong `admin/datsan/capnhat.php` (`xacnhan`, `thutien_mat`, `hoantien_xong`, `huy`, `khach_bung_san`) và duyệt/hủy hàng loạt; ghi nhận `BUG-04` khi hủy đơn lẻ `?action=huy` đưa thẳng đơn VietQR đã trả về `Đã hủy` thay vì `Chờ hoàn tiền`.
+- **FR8 — ADM Báo cáo Doanh thu và Thống kê:** Kiểm tra Trang Tổng quan (biểu đồ 7 ngày gần nhất `today - 6` đến `today` từ `DoanhThu.php`, chỉ tính đơn `Đã xác nhận` và `deleted_at IS NULL`), trang Báo cáo Doanh thu lọc theo 1 ngày (`min="2025-01-01"`), nhánh giá sân 7 (`gia_tien_san_7 > 0` thì lấy giá sân 7, ngược lại lấy `gia_tien`), và xuất Excel `.xls`; ghi nhận `BUG-02` (`admin/doanhthu/index.php` và `chitiet.php` thiếu `deleted_at IS NULL`) và `BUG-03` (`xuat_excel.php` thiếu `> 0` cho `gia_tien_san_7`).
 
 ---
 
@@ -60,7 +39,7 @@ Kiểm thử viên lọc số liệu doanh thu theo ngày, tuần, tháng (từ 
 ```text
 tester/
 ├── README.md                                  # Hướng dẫn tổng hợp & quy trình thực thi
-├── MA_TRAN_98_TEST_CASES.md                   # 📊 Bảng ma trận truy vết 98 ca kiểm thử thiết kế FR01-FR14
+├── MA_TRAN_133_TEST_CASES.md                  # 📊 Bảng ma trận truy vết 133 ca kiểm thử Chương 2 (FR1–FR8)
 ├── 01_unit_test/                              # 🟢 TOOL 1: PHPUnit (88 Tests - 232 Assertions - 100% Pass)
 │   ├── BoundaryAndSecurityTest.php            # 10 Tests: Giá trị biên BVA, BCRYPT, đăng nhập phân biệt hoa/thường BINARY
 │   ├── CancellationPenaltyCalculationTest.php # 8 Tests: Thuật toán phạt điểm uy tín, hoàn tiền, format thông báo phạt
@@ -93,7 +72,7 @@ tester/
     ├── quanlysanbong.context                  # File cấu hình Context nhập sẵn cho phần mềm OWASP ZAP GUI
     └── README.md                              # Báo cáo phân tích DAST, CVE và hướng dẫn quét bảo mật
 └── 06_code_coverage/                          # 🟡 TOOL 6: Code Coverage Runner (ISTQB Statement & Branch Coverage)
-    ├── coverage_runner.php                    # Đo độ bao phủ dòng lệnh & nhánh rẽ (4 đường WB01-WB04 đạt 100%)
+    ├── coverage_runner.php                    # Đo độ bao phủ dòng lệnh & nhánh rẽ (4 nhánh phạt hủy FR6 + 6 mô-đun lõi)
     └── report/index.html                      # Báo cáo HTML trực quan tỷ lệ bao phủ mã nguồn (92.9% tổng hệ thống)
 ```
 
@@ -111,7 +90,7 @@ Toàn bộ các công cụ đã được tích hợp thành lệnh npm một ch�
 | `npm run test:e2e:headed` | **Playwright** (Giao diện trực quan Chromium) | 12 kịch bản luồng | ✅ **100% Passed** |
 | `npm run test:report` | **Playwright Report** (Xem báo cáo HTML & Trace) | - | 📊 **Mở trình duyệt báo cáo** |
 | `npm run test:security` | **Automated Auditor** (9 Chốt bảo mật OWASP) | 9 chốt an toàn | ✅ **9/9 Passed (100% An toàn)** |
-| `npm run test:coverage` | **Code Coverage Runner** (Độ bao phủ nhánh/lệnh) | 6 mô-đun cốt lõi (4/4 WB) | 📊 **92.9% Tổng / 100% Mục 2.9** |
+| `npm run test:coverage` | **Code Coverage Runner** (Độ bao phủ nhánh/lệnh) | 6 mô-đun cốt lõi | 📊 **92.9% Tổng / 100% FR6 Penalty** |
 | `npm run test:all` | **Chạy liên hoàn cả 4 bộ test tự động** | Toàn bộ hệ thống | ✅ **Bảo đảm 100% Pass** |
 
 ---
@@ -123,7 +102,7 @@ Bao phủ toàn bộ các thuật toán cốt lõi, công thức giá, phân tí
 ```bash
 npm run test:unit
 ```
-*11 Nhóm Kiểm Thử Hộp Trắng Bao Phủ 14 Chức Năng Cốt Lõi:*
+*11 Nhóm Kiểm Thử Hộp Trắng Bao Phủ Các Chức Năng Cốt Lõi (FR1–FR8 & Mở rộng):*
 1. **Khóa chéo ghép sân 5 và 7:** Thuật toán chống xung đột hai chiều (`CompoundPitchLockTest.php`, 8 tests).
 2. **Bộ đếm giữ chỗ 10 phút & Tự động hủy:** Giải phóng slot CSDL `dat_san_slots` sang `released` (`HoldTimerAndBookingStatusTest.php`, 10 tests).
 3. **Bảng phạt điểm uy tín & Hoàn tiền:** Thuật toán phạt $>24$h, $12-24$h, $<12$h, bùng sân (`CancellationPenaltyCalculationTest.php`, 8 tests).

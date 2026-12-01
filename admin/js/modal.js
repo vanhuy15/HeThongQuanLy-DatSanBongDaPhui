@@ -116,12 +116,12 @@ function openAdminRefundQR(datSanId, bank, stk, name, amount, statusReturn) {
   }
   
   const modal = document.getElementById('adminRefundModal');
-  if (modal) modal.style.display = 'flex';
+  if (modal) modal.classList.add('is-open');
 }
 
 function closeAdminRefundQR() {
   const modal = document.getElementById('adminRefundModal');
-  if (modal) modal.style.display = 'none';
+  if (modal) modal.classList.remove('is-open');
 }
 
 /**
@@ -142,11 +142,7 @@ function initReputationPagination(container) {
 
     rows.forEach(function (r) {
       const idx = parseInt(r.getAttribute('data-index'));
-      if (idx >= start && idx <= end) {
-        r.style.display = '';
-      } else {
-        r.style.display = 'none';
-      }
+      r.classList.toggle('is-hidden', !(idx >= start && idx <= end));
     });
 
     const info = container.querySelector('#adminRepPaginationInfo');
@@ -160,27 +156,20 @@ function initReputationPagination(container) {
   function renderAdminPaginationBtns() {
     const btnContainer = container.querySelector('#adminRepPaginationBtns');
     if (!btnContainer) return;
-    btnContainer.innerHTML = '';
+    btnContainer.replaceChildren();
 
     if (totalPages <= 1) return;
 
     // Prev Button
     const prevBtn = document.createElement('button');
     prevBtn.type = 'button';
-    prevBtn.innerHTML = '<i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>';
+    prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
     prevBtn.title = 'Trang trước';
     prevBtn.disabled = currentPage === 1;
-    prevBtn.style.cssText =
-      'min-width: 32px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: ' +
-      (currentPage === 1 ? '#f8fafc' : '#ffffff') +
-      '; color: ' +
-      (currentPage === 1 ? '#94a3b8' : '#334155') +
-      '; cursor: ' +
-      (currentPage === 1 ? 'not-allowed' : 'pointer') +
-      '; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;';
-    prevBtn.onclick = function () {
+    prevBtn.className = 'admin-rep-pagi-btn is-nav';
+    prevBtn.addEventListener('click', function () {
       if (currentPage > 1) renderAdminPage(currentPage - 1);
-    };
+    });
     btnContainer.appendChild(prevBtn);
 
     // Page Number Buttons (Sliding Window Pagination: 1, 2, ... 6)
@@ -206,7 +195,6 @@ function initReputationPagination(container) {
         const dot = document.createElement('span');
         dot.innerText = '...';
         dot.className = 'admin-page-ellipsis';
-        dot.style.cssText = 'min-width: 28px; height: 32px; display: inline-flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: 700; font-size: 0.85rem; user-select: none;';
         btnContainer.appendChild(dot);
       } else {
         const p = item;
@@ -214,19 +202,10 @@ function initReputationPagination(container) {
         pageBtn.type = 'button';
         pageBtn.innerText = p;
         const isActive = p === currentPage;
-        pageBtn.style.cssText =
-          'min-width: 32px; height: 32px; padding: 0 8px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; border: 1px solid ' +
-          (isActive ? '#0d9488' : '#e2e8f0') +
-          '; background: ' +
-          (isActive ? '#0d9488' : '#ffffff') +
-          '; color: ' +
-          (isActive ? '#ffffff' : '#334155') +
-          '; box-shadow: ' +
-          (isActive ? '0 2px 4px rgba(13, 148, 136, 0.2)' : 'none') +
-          '; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;';
-        pageBtn.onclick = function () {
+        pageBtn.className = 'admin-rep-pagi-btn' + (isActive ? ' is-active' : '');
+        pageBtn.addEventListener('click', function () {
           renderAdminPage(p);
-        };
+        });
         btnContainer.appendChild(pageBtn);
       }
     });
@@ -234,20 +213,13 @@ function initReputationPagination(container) {
     // Next Button
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
-    nextBtn.innerHTML = '<i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i>';
+    nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
     nextBtn.title = 'Trang sau';
     nextBtn.disabled = currentPage === totalPages;
-    nextBtn.style.cssText =
-      'min-width: 32px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: ' +
-      (currentPage === totalPages ? '#f8fafc' : '#ffffff') +
-      '; color: ' +
-      (currentPage === totalPages ? '#94a3b8' : '#334155') +
-      '; cursor: ' +
-      (currentPage === totalPages ? 'not-allowed' : 'pointer') +
-      '; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;';
-    nextBtn.onclick = function () {
+    nextBtn.className = 'admin-rep-pagi-btn is-nav';
+    nextBtn.addEventListener('click', function () {
       if (currentPage < totalPages) renderAdminPage(currentPage + 1);
-    };
+    });
     btnContainer.appendChild(nextBtn);
   }
 
@@ -259,8 +231,8 @@ function openReputationModal(userId) {
   const body = document.getElementById('reputationModalBody');
   if (!modal || !body) return;
 
-  modal.style.display = 'flex';
-  body.innerHTML = '<div style="text-align: center; padding: 30px; color: #64748b;"><i class="fas fa-spinner fa-spin" style="font-size: 1.8rem; color: #007a64; margin-bottom: 10px;"></i><p>Đang tải dữ liệu lịch sử tín dụng...</p></div>';
+  modal.classList.add('is-open');
+  body.innerHTML = '<div class="rep-loading-box"><i class="fas fa-spinner fa-spin"></i><p>Đang tải dữ liệu lịch sử tín dụng...</p></div>';
   
   fetch('get_reputation_history.php?id=' + encodeURIComponent(userId))
     .then(response => response.text())
@@ -269,14 +241,207 @@ function openReputationModal(userId) {
       initReputationPagination(body);
     })
     .catch(err => {
-      body.innerHTML = '<p style="color: #dc2626; text-align: center; padding: 20px;">Lỗi khi tải lịch sử: ' + err + '</p>';
+      body.innerHTML = '<p class="rep-error-msg">Lỗi khi tải lịch sử: ' + err + '</p>';
     });
 }
 
 function closeReputationModal() {
   const modal = document.getElementById('reputationHistoryModal');
-  if (modal) modal.style.display = 'none';
+  if (modal) modal.classList.remove('is-open');
 }
+
+/**
+ * Admin Adjust Reputation Modal
+ */
+function getAdminCsrfToken() {
+  const input = document.getElementById('adjustCsrfToken');
+  if (input && input.value) return input.value;
+  const meta = document.querySelector('meta[name="csrf-token"]');
+  return meta ? meta.getAttribute('content') : '';
+}
+
+function quickResetFromModal() {
+  const userIdEl = document.getElementById('adjustUserId');
+  const userNameEl = document.getElementById('adjustUserName');
+  const userId = userIdEl ? userIdEl.value : '';
+  const userName = userNameEl ? userNameEl.textContent : '';
+  if (!userId) return;
+
+  if (!confirm('Khôi phục điểm uy tín của khách hàng "' + userName + '" về mức tối đa 100 điểm?')) {
+    return;
+  }
+  const csrfToken = getAdminCsrfToken();
+  const formData = new FormData();
+  formData.append('user_id', userId);
+  formData.append('action_type', 'reset_100');
+  formData.append('csrf_token', csrfToken);
+
+  fetch('capnhat_uytin.php', {
+    method: 'POST',
+    body: formData
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        alert(data.message);
+        location.reload();
+      } else {
+        alert(data.message || 'Có lỗi xảy ra khi khôi phục điểm!');
+      }
+    })
+    .catch(err => {
+      alert('Lỗi kết nối máy chủ: ' + err);
+    });
+}
+
+function openAdjustReputationModal(userId, userName, currentScore) {
+  const modal = document.getElementById('adjustReputationModal');
+  if (!modal) return;
+  document.getElementById('adjustUserId').value = userId;
+  document.getElementById('adjustUserName').textContent = userName;
+  document.getElementById('adjustCurrentScore').textContent = currentScore + ' điểm';
+  document.getElementById('adjustNewScore').value = currentScore;
+  document.getElementById('adjustReason').value = '';
+  modal.classList.add('is-open');
+}
+
+function closeAdjustReputationModal() {
+  const modal = document.getElementById('adjustReputationModal');
+  if (modal) modal.classList.remove('is-open');
+}
+
+function handleAdjustReputationSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btnSubmitAdjustRep');
+  const originalText = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Đang lưu...';
+  }
+
+  const form = document.getElementById('adjustReputationForm');
+  const formData = new FormData(form);
+  formData.append('action_type', 'adjust');
+
+  fetch('capnhat_uytin.php', {
+    method: 'POST',
+    body: formData
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+      if (data.success) {
+        alert(data.message);
+        closeAdjustReputationModal();
+        location.reload();
+      } else {
+        alert(data.message || 'Có lỗi xảy ra khi điều chỉnh điểm!');
+      }
+    })
+    .catch(err => {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+      alert('Lỗi kết nối máy chủ: ' + err);
+    });
+}
+
+/**
+ * Shared Excel Export Confirmation Modal (doanhthu/index.php & doanhthu/chitiet.php)
+ */
+function openExportModal(url, dateStr, methodStr) {
+  const modal = document.getElementById('exportExcelModal');
+  const link = document.getElementById('btnConfirmExport');
+  const dateSpan = document.getElementById('modalExportDate');
+  const methodSpan = document.getElementById('modalExportMethod');
+  if (link && url) link.href = url;
+  if (dateSpan && dateStr) dateSpan.textContent = 'Ngày ' + dateStr;
+  if (methodSpan && methodStr) methodSpan.textContent = methodStr;
+  if (modal) modal.classList.add('is-open');
+}
+
+function closeExportModal() {
+  const modal = document.getElementById('exportExcelModal');
+  if (modal) modal.classList.remove('is-open');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-open-refund-qr]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openAdminRefundQR(
+        parseInt(this.dataset.bookingId, 10),
+        this.dataset.bank || 'MB',
+        this.dataset.stk || '',
+        this.dataset.name || '',
+        parseInt(this.dataset.amount || '0', 10),
+        this.dataset.statusReturn || 'tat_ca'
+      );
+    });
+  });
+
+  document.querySelectorAll('[data-close-refund-qr]').forEach(function (btn) {
+    btn.addEventListener('click', closeAdminRefundQR);
+  });
+
+  document.querySelectorAll('[data-open-export]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openExportModal(
+        this.dataset.exportUrl || '',
+        this.dataset.exportDate || '',
+        this.dataset.exportMethod || ''
+      );
+    });
+  });
+
+  document.querySelectorAll('[data-close-export]').forEach(function (btn) {
+    btn.addEventListener('click', closeExportModal);
+  });
+
+  const confirmExportBtn = document.getElementById('btnConfirmExport');
+  if (confirmExportBtn) {
+    confirmExportBtn.addEventListener('click', function () {
+      setTimeout(closeExportModal, 800);
+    });
+  }
+
+  document.querySelectorAll('[data-open-rep-history]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openReputationModal(parseInt(this.dataset.userId, 10));
+    });
+  });
+
+  document.querySelectorAll('[data-close-rep-modal]').forEach(function (btn) {
+    btn.addEventListener('click', closeReputationModal);
+  });
+
+  document.querySelectorAll('[data-open-adj-rep]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openAdjustReputationModal(
+        parseInt(this.dataset.userId, 10),
+        this.dataset.userName || '',
+        parseInt(this.dataset.userScore || '100', 10)
+      );
+    });
+  });
+
+  document.querySelectorAll('[data-close-adj-rep]').forEach(function (btn) {
+    btn.addEventListener('click', closeAdjustReputationModal);
+  });
+
+  const quickResetBtn = document.getElementById('btnQuickResetRep');
+  if (quickResetBtn) {
+    quickResetBtn.addEventListener('click', quickResetFromModal);
+  }
+
+  const adjForm = document.getElementById('adjustReputationForm');
+  if (adjForm) {
+    adjForm.addEventListener('submit', handleAdjustReputationSubmit);
+  }
+});
 
 // Global modal backdrop close handlers
 window.addEventListener('click', function(e) {
@@ -287,6 +452,14 @@ window.addEventListener('click', function(e) {
   const refundModal = document.getElementById('adminRefundModal');
   if (refundModal && e.target === refundModal) {
     closeAdminRefundQR();
+  }
+  const exportModal = document.getElementById('exportExcelModal');
+  if (exportModal && e.target === exportModal) {
+    closeExportModal();
+  }
+  const adjModal = document.getElementById('adjustReputationModal');
+  if (adjModal && e.target === adjModal) {
+    closeAdjustReputationModal();
   }
 });
 

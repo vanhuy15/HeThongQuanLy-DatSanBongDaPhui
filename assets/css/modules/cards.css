@@ -31,10 +31,11 @@
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
 }
 
-.san-card img {
+.san-card > .pitch-img-link img {
     width: 100%;
     height: 180px;
     object-fit: cover;
+    display: block;
 }
 
 .san-card h2 {
@@ -196,5 +197,27 @@
     font-weight: 700; 
     color: var(--primary-color); 
     font-size: 0.95rem;
+}
+
+.pitch-img-link {
+    display: block;
+    position: relative;
+}
+
+.pitch-title-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.address-pin-icon {
+    color: #ef4444;
+    margin-top: 3px;
+}
+
+.btn-map-small .map-icon-img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
 }
 

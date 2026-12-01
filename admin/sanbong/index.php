@@ -67,34 +67,34 @@ $total_pitches = $result ? $result->num_rows : 0;
     </div>
     
     <div class="page-actions">
-        <button type="button" class="btn-primary-modern" onclick="toggleAddForm()">
+        <button type="button" class="btn-primary-modern" data-toggle-add-pitch="1">
             Thêm sân mới
         </button>
     </div>
 </div>
 
 <?php if ($success): ?>
-    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-success">
+        <i class="fas fa-check-circle"></i>
         <span><?php echo htmlspecialchars($success); ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($error): ?>
-    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #b91c1c; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-exclamation-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-error">
+        <i class="fas fa-exclamation-circle"></i>
         <span><?php echo htmlspecialchars($error); ?></span>
     </div>
 <?php endif; ?>
 
 <!-- FORM THÊM SÂN MỚI (COLLAPSIBLE) -->
-<div id="addPitchFormContainer" style="display: <?php echo (!empty($error)) ? 'block' : 'none'; ?>; margin-bottom: 24px;">
+<div id="addPitchFormContainer" class="add-pitch-panel <?php echo (!empty($error)) ? '' : 'is-hidden'; ?>">
     <div class="admin-form-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-heading);">
+        <div class="add-pitch-header">
+            <h3 class="add-pitch-title">
                 Thêm Sân Bóng Mới
             </h3>
-            <button type="button" onclick="toggleAddForm()" style="background: none; border: none; font-size: 1.3rem; color: var(--text-muted); cursor: pointer;">&times;</button>
+            <button type="button" data-toggle-add-pitch="1" class="add-pitch-close">&times;</button>
         </div>
 
         <form method="POST" action="index.php" enctype="multipart/form-data">
@@ -108,7 +108,7 @@ $total_pitches = $result ? $result->num_rows : 0;
                 </div>
                 <div class="form-col">
                     <label class="form-label">Loại hình sân (*)</label>
-                    <select id="loai_san" name="loai_san" class="form-control" onchange="toggleQuyTacGhep(this.value)">
+                    <select id="loai_san" name="loai_san" class="form-control">
                         <option value="san_5">Sân 5 (Chỉ cho thuê sân 5)</option>
                         <option value="san_7">Sân 7 (Chỉ cho thuê sân 7)</option>
                         <option value="san_5_7">Sân 5 &amp; 7 (Ghép linh hoạt)</option>
@@ -137,7 +137,7 @@ $total_pitches = $result ? $result->num_rows : 0;
                     <label class="form-label">Số lượng sân con (*)</label>
                     <input type="number" id="so_luong" name="so_luong" class="form-control" value="3" min="1" required>
                 </div>
-                <div class="form-col" id="quyTacGhepBox" style="display: none;">
+                <div class="form-col quy-tac-ghep-col is-hidden" id="quyTacGhepBox">
                     <label class="form-label">Quy tắc ghép sân 7</label>
                     <select id="quy_tac_ghep" name="quy_tac_ghep" class="form-control">
                         <option value="3">3 Sân 5 = 1 Sân 7 (Ghép A+B+C)</option>
@@ -150,11 +150,11 @@ $total_pitches = $result ? $result->num_rows : 0;
                 </div>
             </div>
 
-            <div style="display: flex; gap: 12px; margin-top: 14px;">
+            <div class="form-actions-row is-compact">
                 <button type="submit" class="btn-primary-modern">
                     Lưu sân mới
                 </button>
-                <button type="button" class="btn-outline-modern" onclick="toggleAddForm()">
+                <button type="button" class="btn-outline-modern" data-toggle-add-pitch="1">
                     Hủy
                 </button>
             </div>
@@ -181,11 +181,11 @@ $total_pitches = $result ? $result->num_rows : 0;
             </div>
             
             <div class="pitch-card-body">
-                <div class="pitch-card-header" style="justify-content: center; text-align: center;">
-                    <h3 class="pitch-name" style="text-align: center; width: 100%;"><?php echo htmlspecialchars($row['ten_san']); ?></h3>
+                <div class="pitch-card-header is-centered">
+                    <h3 class="pitch-name is-centered"><?php echo htmlspecialchars($row['ten_san']); ?></h3>
                 </div>
                 
-                <p class="pitch-desc" style="text-align: center;">
+                <p class="pitch-desc is-centered">
                     <?php echo htmlspecialchars($row['dia_chi']); ?>
                 </p>
                 
@@ -198,10 +198,10 @@ $total_pitches = $result ? $result->num_rows : 0;
                         <a href="sua.php?id=<?php echo $row['san_id']; ?>" class="btn-action-icon btn-edit" title="Chỉnh sửa thông tin sân">
                             <i class="fas fa-edit"></i>
                         </a>
-                        <form method="POST" action="xoa.php" style="display:inline;" onsubmit="return confirm('Xác nhận xóa sân bóng này cùng toàn bộ dữ liệu liên quan?');">
+                        <form method="POST" action="xoa.php" class="inline-action-form" data-confirm-native="Xác nhận xóa sân bóng này cùng toàn bộ dữ liệu liên quan?">
                             <?php echo function_exists('csrf_field') ? csrf_field() : ''; ?>
                             <input type="hidden" name="id" value="<?php echo $row['san_id']; ?>">
-                            <button type="submit" class="btn-action-icon btn-cancel" title="Xóa sân bóng" style="background:none; border:none; cursor:pointer; padding:0;">
+                            <button type="submit" class="btn-action-icon btn-cancel btn-icon-reset" title="Xóa sân bóng">
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                         </form>
@@ -211,10 +211,10 @@ $total_pitches = $result ? $result->num_rows : 0;
         </div>
         <?php endwhile; ?>
     <?php else : ?>
-        <div style="grid-column: 1 / -1; padding: 60px; text-align: center; background: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border); color: var(--text-muted);">
-            <i class="fas fa-futbol" style="font-size: 3rem; color: #cbd5e1; margin-bottom: 12px; display: block;"></i>
+        <div class="pitch-empty-grid">
+            <i class="fas fa-futbol"></i>
             <h3>Chưa có sân bóng nào trong hệ thống</h3>
-            <p style="margin-top: 6px;">Hãy bấm nút "Thêm sân mới" ở trên để bắt đầu tạo sân.</p>
+            <p>Hãy bấm nút "Thêm sân mới" ở trên để bắt đầu tạo sân.</p>
         </div>
     <?php endif; ?>
 </div>

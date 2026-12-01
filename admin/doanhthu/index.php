@@ -73,14 +73,14 @@ $stmt_san->close();
     </div>
     
     <div class="page-actions">
-        <form method="GET" action="index.php" style="display: flex; gap: 8px; align-items: center;">
+        <form method="GET" action="index.php" class="revenue-filter-form">
             <input type="date" name="date" value="<?php echo $filter_date; ?>" min="<?php echo $min_date; ?>" max="<?php echo $max_date; ?>" 
-                   style="padding: 8px 14px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 0.88rem; outline: none; font-weight: 500; color: var(--text-heading);" required>
-            <button type="submit" class="btn-primary-modern" style="padding: 8px 14px; font-size: 0.85rem;">
+                   class="revenue-date-input" required>
+            <button type="submit" class="btn-primary-modern revenue-filter-submit">
                 Xem
             </button>
         </form>
-        <button type="button" onclick="openExportModal('xuat_excel.php?date=<?php echo $filter_date; ?>', '<?php echo $date_display; ?>')" class="btn-outline-modern" style="color: #15803d; border-color: #bbf7d0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+        <button type="button" data-open-export data-export-url="xuat_excel.php?date=<?php echo $filter_date; ?>" data-export-date="<?php echo htmlspecialchars($date_display); ?>" class="btn-outline-modern btn-export-excel">
             <i class="fas fa-file-excel"></i> Xuất Excel
         </button>
     </div>
@@ -117,21 +117,21 @@ $stmt_san->close();
         </div>
         <div class="stat-card-bottom">
             <h4>Sân doanh thu cao nhất</h4>
-            <div class="stat-number" style="font-size: 1.15rem;"><?php echo htmlspecialchars($top_san_name); ?></div>
+            <div class="stat-number is-top-pitch"><?php echo htmlspecialchars($top_san_name); ?></div>
         </div>
     </div>
 </div>
 
 <!-- CHART CARD -->
-<div class="table-card" style="margin-bottom: 24px;">
+<div class="table-card has-mb">
     <div class="table-card-header">
         <h3 class="table-card-title">Cơ cấu doanh thu theo từng sân (Ngày <?php echo $date_display; ?>)</h3>
-        <a href="chitiet.php?date=<?php echo $filter_date; ?>" class="btn-primary-modern" style="padding: 6px 14px; font-size: 0.85rem;">
+        <a href="chitiet.php?date=<?php echo $filter_date; ?>" class="btn-primary-modern btn-detail-compact">
             <i class="fas fa-list"></i> Xem chi tiết các giao dịch
         </a>
     </div>
-    <div style="padding: 24px; min-height: 320px;">
-        <canvas id="revenueByFieldChart" style="max-height: 300px; width: 100%;"
+    <div class="chart-body-wrap">
+        <canvas id="revenueByFieldChart" class="chart-canvas-300"
                 data-labels='<?php echo json_encode($labels); ?>' 
                 data-revenue='<?php echo json_encode($data); ?>'>
         </canvas>
@@ -139,60 +139,33 @@ $stmt_san->close();
 </div>
 
 <!-- Modal Xác Nhận Xuất Excel -->
-<div id="exportExcelModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:99999; justify-content:center; align-items:center; backdrop-filter:blur(4px);">
-    <div style="background:white; border-radius:16px; width:90%; max-width:440px; padding:24px; text-align:center; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 16px;">
+<div id="exportExcelModal" class="admin-modal-backdrop is-top">
+    <div class="export-modal-card">
+        <div class="export-modal-icon">
             <i class="fas fa-file-excel"></i>
         </div>
         
-        <h3 style="margin:0 0 8px; font-size:1.2rem; font-weight:800; color:var(--text-heading);">
+        <h3 class="export-modal-title">
             Xác nhận xuất báo cáo Excel?
         </h3>
-        <p style="margin:0 0 16px; font-size:0.9rem; color:var(--text-muted); line-height:1.5;">
+        <p class="export-modal-desc">
             Bạn có chắc chắn muốn xuất dữ liệu báo cáo doanh thu ra file Excel không?
         </p>
 
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px 16px; margin-bottom:20px; text-align:left; font-size:0.86rem; color:#475569;">
-            <div style="margin-bottom: 6px;"><strong>Thời gian:</strong> <span id="modalExportDate" style="color:var(--text-heading); font-weight:700;">Ngày <?php echo $date_display; ?></span></div>
-            <div><strong>Định dạng file:</strong> <span style="color:#16a34a; font-weight:700;">Microsoft Excel (.xls)</span></div>
+        <div class="export-modal-meta">
+            <div class="export-meta-row"><strong>Thời gian:</strong> <span id="modalExportDate" class="export-meta-val">Ngày <?php echo $date_display; ?></span></div>
+            <div><strong>Định dạng file:</strong> <span class="export-meta-format">Microsoft Excel (.xls)</span></div>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-            <button type="button" onclick="closeExportModal()" style="padding:9px 18px; border:1px solid #cbd5e1; background:#f8fafc; border-radius:8px; font-weight:600; cursor:pointer; color:#64748b;">
+        <div class="export-modal-actions">
+            <button type="button" data-close-export class="export-btn-cancel">
                 Hủy bỏ
             </button>
-            <a id="btnConfirmExport" href="xuat_excel.php?date=<?php echo $filter_date; ?>" class="btn-primary-modern" style="background:#16a34a; border-color:#16a34a; text-decoration:none; padding:9px 18px; display:inline-flex; align-items:center; gap:6px;">
+            <a id="btnConfirmExport" href="xuat_excel.php?date=<?php echo $filter_date; ?>" class="btn-primary-modern export-btn-confirm">
                 <i class="fas fa-download"></i> Đồng ý xuất
             </a>
         </div>
     </div>
 </div>
-
-<script>
-function openExportModal(url, dateStr) {
-    const modal = document.getElementById('exportExcelModal');
-    const link = document.getElementById('btnConfirmExport');
-    const dateSpan = document.getElementById('modalExportDate');
-    if (link && url) link.href = url;
-    if (dateSpan && dateStr) dateSpan.textContent = 'Ngày ' + dateStr;
-    if (modal) modal.style.display = 'flex';
-}
-
-function closeExportModal() {
-    const modal = document.getElementById('exportExcelModal');
-    if (modal) modal.style.display = 'none';
-}
-
-window.addEventListener('click', function(e) {
-    const modal = document.getElementById('exportExcelModal');
-    if (modal && e.target === modal) {
-        closeExportModal();
-    }
-});
-
-document.getElementById('btnConfirmExport')?.addEventListener('click', function() {
-    setTimeout(closeExportModal, 800);
-});
-</script>
 
 <?php include '../footer_admin.php'; ?>

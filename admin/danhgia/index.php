@@ -76,7 +76,7 @@ $san_list = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
         </div>
         <div class="stat-card-bottom">
             <h4>Đánh giá xấu (1-2⭐)</h4>
-            <div class="stat-number" style="color: #dc2626;"><?php echo number_format($bad_reviews_all); ?></div>
+            <div class="stat-number is-danger"><?php echo number_format($bad_reviews_all); ?></div>
         </div>
     </div>
 </div>
@@ -95,7 +95,7 @@ $san_list = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
                     <th>ĐÁNH GIÁ TRUNG BÌNH</th>
                     <th>SỐ LƯỢT ĐÁNH GIÁ</th>
                     <th>TRẠNG THÁI CHẤT LƯỢNG</th>
-                    <th style="text-align: center;">CHI TIẾT</th>
+                    <th class="col-center">CHI TIẾT</th>
                 </tr>
             </thead>
             <tbody>
@@ -103,38 +103,38 @@ $san_list = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
                     <?php foreach ($san_list as $san): ?>
                     <tr>
                         <td>
-                            <strong style="color: var(--text-heading); font-size: 0.95rem;"><?php echo htmlspecialchars($san['ten_san']); ?></strong>
-                            <div style="font-size: 0.8rem; color: var(--text-muted);">
+                            <strong class="rv-san-name"><?php echo htmlspecialchars($san['ten_san']); ?></strong>
+                            <div class="rv-san-addr">
                                 <?php echo htmlspecialchars($san['dia_chi']); ?>
                             </div>
                         </td>
 
                         <td>
                             <?php if ($san['total_reviews'] > 0): ?>
-                                <div style="display: flex; align-items: center; gap: 8px;">
-                                    <strong style="font-size: 1.1rem; color: var(--text-heading);"><?php echo number_format($san['avg_rating'], 1); ?></strong>
-                                    <span style="font-size: 0.9rem;">
+                                <div class="rv-avg-wrap">
+                                    <strong class="rv-avg-num"><?php echo number_format($san['avg_rating'], 1); ?></strong>
+                                    <span class="rv-avg-stars">
                                         <?php for ($s = 1; $s <= 5; $s++): ?>
                                             <?php if ($s <= round($san['avg_rating'])): ?>
-                                                <i class="fas fa-star" style="color: #f59e0b;"></i>
+                                                <i class="fas fa-star star-filled"></i>
                                             <?php else: ?>
-                                                <i class="far fa-star" style="color: #cbd5e1;"></i>
+                                                <i class="far fa-star star-empty"></i>
                                             <?php endif; ?>
                                         <?php endfor; ?>
                                     </span>
                                 </div>
                             <?php else: ?>
-                                <span style="color: var(--text-subtle); font-style: italic;">Chưa có đánh giá</span>
+                                <span class="rv-empty-italic">Chưa có đánh giá</span>
                             <?php endif; ?>
                         </td>
 
                         <td>
-                            <span style="font-weight: 700; color: var(--text-heading);"><?php echo $san['total_reviews']; ?></span> lượt
+                            <span class="rv-count-bold"><?php echo $san['total_reviews']; ?></span> lượt
                         </td>
 
                         <td>
                             <?php if ($san['total_reviews'] == 0): ?>
-                                <span style="color: var(--text-subtle);">-</span>
+                                <span class="rv-empty-muted">-</span>
                             <?php elseif ($san['bad_reviews'] > 0): ?>
                                 <span class="badge badge-huy">
                                     <span class="badge-dot"></span> Có <?php echo $san['bad_reviews']; ?> phản hồi xấu
@@ -146,20 +146,20 @@ $san_list = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
                             <?php endif; ?>
                         </td>
 
-                        <td style="text-align: center;">
+                        <td class="col-center">
                             <?php if ((int)$san['total_reviews'] > 0): ?>
-                                <a href="detail.php?id=<?php echo $san['san_id']; ?>" class="btn-primary-modern" style="padding: 6px 14px; font-size: 0.82rem;">
+                                <a href="detail.php?id=<?php echo $san['san_id']; ?>" class="btn-primary-modern btn-view-reviews">
                                     Xem nhận xét
                                 </a>
                             <?php else: ?>
-                                <span style="color: var(--text-subtle); font-style: italic; font-size: 0.85rem;">Chưa có nhận xét</span>
+                                <span class="rv-empty-italic is-sm">Chưa có nhận xét</span>
                             <?php endif; ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="5" style="padding: 40px; text-align: center; color: var(--text-muted);">
+                        <td colspan="5" class="admin-empty-td is-compact">
                             Chưa có dữ liệu đánh giá sân bóng.
                         </td>
                     </tr>
@@ -171,11 +171,11 @@ $san_list = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
     <?php if ($total_pages > 1) : 
         $pagination_range = function_exists('get_pagination_range') ? get_pagination_range($page, $total_pages, 1) : range(1, $total_pages);
     ?>
-        <div style="padding: 16px 24px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; align-items: center; gap: 6px;">
-            <div class="admin-pagination-box" style="margin-top: 0;">
+        <div class="admin-table-footer is-end">
+            <div class="admin-pagination-box no-mt">
                 <?php if ($page > 1): ?>
                     <a href="index.php?p=<?php echo $page - 1; ?>" class="admin-page-btn" title="Trang trước">
-                        <i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-left"></i>
                     </a>
                 <?php endif; ?>
                 <?php foreach ($pagination_range as $p): ?>
@@ -190,7 +190,7 @@ $san_list = $result ? $result->fetch_all(MYSQLI_ASSOC) : [];
                 <?php endforeach; ?>
                 <?php if ($page < $total_pages): ?>
                     <a href="index.php?p=<?php echo $page + 1; ?>" class="admin-page-btn" title="Trang sau">
-                        <i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-right"></i>
                     </a>
                 <?php endif; ?>
             </div>

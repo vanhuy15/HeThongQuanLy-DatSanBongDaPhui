@@ -235,3 +235,649 @@
     color: #4b5563; 
 }
 
+/* 3. BULK BOOKING ACTIONS BAR (QUẢN LÝ ĐẶT SÂN) */
+.bulk-action-bar {
+    display: none;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 12px 22px;
+    border-radius: 12px;
+    margin: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    animation: fadeIn 0.2s ease;
+}
+.bulk-action-bar.is-visible {
+    display: flex;
+}
+.bulk-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.bulk-bar-label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #334155;
+}
+.bulk-selected-count {
+    color: #0f766e;
+    background: #ccfbf1;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-left: 2px;
+}
+.bulk-no-action-hint {
+    display: none;
+    font-size: 0.84rem;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+.bulk-no-action-hint.is-visible {
+    display: inline-block;
+}
+.bulk-bar-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.btn-bulk {
+    display: none;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-bulk.is-visible {
+    display: inline-block;
+}
+.btn-bulk-approve {
+    background: #0d9488;
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+}
+.btn-bulk-cancel {
+    background: #e11d48;
+    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.25);
+}
+.btn-bulk-delete {
+    background: #475569;
+    box-shadow: 0 2px 6px rgba(71, 85, 105, 0.25);
+}
+
+/* Admin Refund VietQR Modal Content */
+.refund-qr-box {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 440px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.25s ease;
+}
+.refund-qr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+}
+.refund-qr-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1e293b;
+}
+.refund-qr-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #94a3b8;
+    cursor: pointer;
+}
+.refund-qr-preview {
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+.refund-qr-img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.refund-qr-hint {
+    margin: 8px 0 0 0;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+.refund-qr-details {
+    text-align: left;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.refund-qr-bank { color: #6d28d9; font-weight: 700; }
+.refund-qr-stk { font-family: inherit; font-weight: 700; color: #0284c7; }
+.refund-qr-name { font-weight: 700; }
+.refund-qr-amt { font-weight: 800; color: #047857; }
+.refund-qr-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.refund-qr-cancel {
+    padding: 9px 18px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #64748b;
+}
+.refund-qr-confirm {
+    background: #10b981;
+    text-decoration: none;
+}
+
+/* 4. REVENUE & EXPORT MODAL */
+.revenue-filter-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.revenue-date-input {
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    outline: none;
+    font-weight: 500;
+    color: var(--text-heading);
+}
+.revenue-filter-submit {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+.btn-export-excel {
+    color: #15803d;
+    border-color: #bbf7d0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.stat-number.is-top-pitch {
+    font-size: 1.15rem;
+}
+.table-card.has-mb {
+    margin-bottom: 24px;
+}
+.btn-detail-compact {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+.chart-body-wrap {
+    padding: 24px;
+    min-height: 320px;
+}
+.chart-canvas-300 {
+    max-height: 300px;
+    width: 100%;
+}
+.chitiet-filter-card {
+    padding: 16px 24px;
+    margin-bottom: 20px;
+}
+.chitiet-filter-form {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+.chitiet-filter-col {
+    flex: 1;
+    min-width: 180px;
+}
+.chitiet-filter-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+.chitiet-filter-btns {
+    display: flex;
+    gap: 8px;
+}
+.btn-chitiet-submit {
+    padding: 10px 18px;
+}
+.btn-chitiet-today {
+    padding: 10px 14px;
+}
+.export-modal-card {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 440px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+.export-modal-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 16px;
+}
+.export-modal-title {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-heading);
+}
+.export-modal-desc {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+.export-modal-meta {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 0.86rem;
+    color: #475569;
+}
+.export-meta-row {
+    margin-bottom: 6px;
+}
+.export-meta-val {
+    color: var(--text-heading);
+    font-weight: 700;
+}
+.export-meta-val.is-normal {
+    font-weight: 600;
+}
+.export-meta-format {
+    color: #16a34a;
+    font-weight: 700;
+}
+.export-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.export-btn-cancel {
+    padding: 9px 18px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #64748b;
+}
+.export-btn-confirm {
+    background: #16a34a;
+    border-color: #16a34a;
+    text-decoration: none;
+    padding: 9px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 5. ADJUST REPUTATION MODAL */
+.adj-modal-body {
+    padding: 20px;
+}
+.adj-user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+.adj-label-xs {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+}
+.adj-user-name {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+.adj-score-align {
+    text-align: right;
+}
+.adj-current-score {
+    font-weight: 800;
+    color: #0d9488;
+    font-size: 1.15rem;
+}
+.adj-quick-reset-box {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.adj-quick-title {
+    font-weight: 700;
+    color: #15803d;
+    font-size: 0.85rem;
+}
+.adj-quick-desc {
+    font-size: 0.75rem;
+    color: #16a34a;
+}
+.btn-quick-reset-rep {
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+}
+.adj-field {
+    margin-bottom: 14px;
+}
+.adj-field-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    display: block;
+    margin-bottom: 6px;
+}
+.adj-input-score {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #0f172a;
+    box-sizing: border-box;
+}
+.adj-textarea-reason {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #0f172a;
+    resize: vertical;
+    box-sizing: border-box;
+}
+.adj-modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #f8fafc;
+}
+.adj-btn-cancel {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+.adj-btn-submit {
+    background: #0d9488;
+    color: #ffffff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* 6. REVIEWS ADMIN EXTENSIONS */
+.stat-number.is-danger {
+    color: #dc2626;
+}
+.rv-san-name {
+    color: var(--text-heading);
+    font-size: 0.95rem;
+}
+.rv-san-addr {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.rv-avg-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.rv-avg-num {
+    font-size: 1.1rem;
+    color: var(--text-heading);
+}
+.rv-avg-stars {
+    font-size: 0.9rem;
+}
+.rv-empty-italic {
+    color: var(--text-subtle);
+    font-style: italic;
+}
+.rv-empty-italic.is-sm {
+    font-size: 0.85rem;
+}
+.rv-empty-muted {
+    color: var(--text-subtle);
+}
+.rv-count-bold {
+    font-weight: 700;
+    color: var(--text-heading);
+}
+.btn-view-reviews {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+}
+.page-header.mb-lg {
+    margin-bottom: 1.5rem;
+}
+.btn-back.mb-sm {
+    margin-bottom: 0.75rem;
+}
+.page-title.mt-xs {
+    margin-top: 0.25rem;
+}
+.pin-icon {
+    margin-right: 4px;
+    color: var(--primary);
+}
+.comments-icon {
+    color: var(--primary);
+    margin-right: 6px;
+}
+.admin-table td.rv-index-td {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.rv-customer-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.rv-customer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+}
+.rv-customer-name {
+    font-weight: 700;
+    color: var(--text-heading);
+    font-size: 0.92rem;
+}
+.rv-customer-phone {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+.rv-stars-cell {
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.rv-content-box {
+    max-width: 400px;
+    word-break: break-word;
+    color: var(--text-body);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+.rv-empty-comment {
+    color: var(--text-subtle);
+}
+.admin-table td.rv-date-td {
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* 7. KHUNG GIỜ & SÂN BÓNG ADMIN */
+.khunggio-filter-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.khunggio-filter-label {
+    font-weight: 700;
+    color: var(--text-heading);
+    font-size: 0.88rem;
+}
+.khunggio-select {
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--primary);
+    font-weight: 700;
+    color: var(--primary);
+    background: #ffffff;
+    outline: none;
+}
+.khunggio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+.kg-time-strong {
+    color: var(--text-heading);
+    font-size: 0.95rem;
+}
+.price-na {
+    color: var(--text-subtle);
+}
+.price-san5 {
+    color: #059669;
+    font-size: 0.95rem;
+}
+.price-san7 {
+    color: #d97706;
+    font-size: 0.95rem;
+}
+.add-pitch-panel {
+    margin-bottom: 24px;
+}
+.add-pitch-panel.is-hidden {
+    display: none;
+}
+.add-pitch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.add-pitch-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-heading);
+}
+.add-pitch-close {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.quy-tac-ghep-col.is-hidden {
+    display: none;
+}
+.pitch-card-header.is-centered {
+    justify-content: center;
+    text-align: center;
+}
+.pitch-name.is-centered {
+    text-align: center;
+    width: 100%;
+}
+.pitch-desc.is-centered {
+    text-align: center;
+}
+.pitch-empty-grid {
+    grid-column: 1 / -1;
+    padding: 60px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+.pitch-empty-grid i {
+    font-size: 3rem;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    display: block;
+}
+.pitch-empty-grid p {
+    margin-top: 6px;
+}
+.avatar-letter.is-hidden,
+.is-hidden {
+    display: none;
+}
+

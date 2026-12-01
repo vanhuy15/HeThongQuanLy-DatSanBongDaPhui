@@ -128,10 +128,10 @@ Hệ thống cung cấp đầy đủ 14 chức năng hoàn chỉnh phân định
 | **08** | **Hủy đơn và Hoàn tiền** | Client | Bộ quy tắc phạt điểm hủy sân minh bạch: hủy trước > 24h (không phạt), hủy 12h - 24h (-5đ), hủy < 12h (-15đ); bắt buộc người dùng nhập đầy đủ thông tin STK ngân hàng trước khi xác nhận hủy đơn chuyển khoản; tự động giải phóng slot CSDL. | Dynamic Buffer Validation, Bank Refund State Machine |
 | **09** | **ADM Đăng nhập & Phân quyền (RBAC)** | Admin | Kiểm soát truy cập dựa trên vai trò nghiêm ngặt; chặn đứng mọi hành vi truy cập trái phép từ khách vãng lai và người dùng thông thường vào phân hệ quản trị `/admin/`; ghi nhật ký phiên đăng nhập. | Role-Based Access Control (RBAC), Session Verification |
 | **10** | **ADM Quản lý Sân bóng & Cấu hình ghép** | Admin | Thêm mới, cập nhật thông tin và xóa sân bóng; cơ chế kiểm tra ràng buộc toàn vẹn ngăn không cho xóa sân đang có lịch đặt chưa hoàn thành; cấu hình quan hệ ghép sân 7 từ 2 sân con 5 tương ứng. | CRUD Operations, Foreign Key Integrity, Sub-pitch Mapping |
-| **11** | **ADM Khung giờ và Bảng giá** | Admin | Thiết lập danh mục khung giờ hoạt động; cấu hình giá riêng cho khung giờ vàng cao điểm; áp dụng tỷ lệ/số tiền phụ thu vào ngày cuối tuần (Thứ 7, Chủ Nhật) và biểu giá riêng cho sân 7. | Dynamic Pricing Engine, Weekend Surcharge Calculator |
-| **12** | **ADM Quản lý Đặt sân & Hoàn tiền** | Admin | Duyệt đơn hợp lệ, từ chối đơn sai phạm để giải phóng slot, xác nhận thu tiền mặt tại sân, báo bùng sân kích hoạt trừ điểm uy tín; hiển thị mã VietQR chứa sẵn STK của khách để Admin quét hoàn tiền nhanh 1 chạm. | Booking Operations, 1-Click VietQR Refund Modal |
+| **11** | **ADM Khung giờ và Bảng giá** | Admin | Thiết lập danh mục khung giờ hoạt động; cấu hình giá riêng cho khung giờ vàng cao điểm và biểu giá riêng cho sân 7 ghép (`gia_tien_san_7`). | Dynamic Pricing Engine, Multi-Tier Slot Pricing |
+| **12** | **ADM Quản lý Đặt sân & Hoàn tiền** | Admin | Duyệt đơn hợp lệ, từ chối/hủy đơn để giải phóng slot, xác nhận thu tiền mặt tại sân, báo bùng sân kích hoạt trừ điểm uy tín; hiển thị mã VietQR chứa sẵn STK của khách để Admin quét hoàn tiền nhanh 1 chạm. | Booking Operations, 1-Click VietQR Refund Modal |
 | **13** | **ADM Quản lý Người dùng** | Admin | Tra cứu thông tin khách hàng, xem nhật ký biến động điểm uy tín; can thiệp cộng/trừ điểm thủ công kèm lý do xử lý khiếu nại; khóa và mở khóa tài khoản người dùng vi phạm. | User Auditing, Manual Credit Adjustment, Account Lock |
-| **14** | **ADM Báo cáo Doanh thu & Thống kê** | Admin | Lọc doanh thu theo ngày, tuần, tháng (ràng buộc chuẩn hóa mốc $\ge$ 2025-01-01); thống kê tổng doanh thu, số lượt đặt, tỷ lệ lấp đầy; phân tách rõ tiền mặt và VietQR; hỗ trợ xuất báo cáo Excel (.csv UTF-8 BOM). | Analytics Aggregation, Chart.js, UTF-8 BOM CSV Export |
+| **14** | **ADM Báo cáo Doanh thu & Thống kê** | Admin | Lọc doanh thu theo ngày (chuẩn hóa mốc $\ge$ 2025-01-01) và biểu đồ 7 ngày gần nhất trên Dashboard; chỉ tính đơn `Đã xác nhận`; lọc phương thức tại trang chi tiết và xuất báo cáo Excel (`.xls` UTF-8 BOM). | Analytics Aggregation, Chart.js, UTF-8 BOM XLS Export |
 
 ---
 
@@ -225,7 +225,7 @@ stateDiagram-v2
    - Không cần đầu tư thiết bị POS đắt đỏ, hệ thống sinh mã VietQR động trực tiếp từ dữ liệu hóa đơn.
    - Webhook SePay hoạt động thông minh, tự động nhận diện và cập nhật trạng thái đơn đặt sân trong tích tắc khi tiền nổi trong tài khoản ngân hàng.
 5. 🧪 **Quy trình kiểm thử toàn diện & Độc lập:**
-   - Dự án trang bị sẵn thư mục `tester/` với **5 bộ công cụ kiểm thử chuẩn mực** (PHPUnit, Postman, Playwright, Apache JMeter, OWASP Security Auditor), đảm bảo khả năng kiểm chứng chất lượng phần mềm theo tiêu chuẩn giáo trình đại học và doanh nghiệp.
+   - Dự án trang bị sẵn thư mục `tester/` với **6 bộ công cụ kiểm thử chuẩn mực** (PHPUnit, Postman/Newman, Playwright, Apache JMeter, OWASP Security Auditor và Code Coverage Runner), đảm bảo khả năng kiểm chứng chất lượng phần mềm theo tiêu chuẩn giáo trình đại học và doanh nghiệp.
 
 ---
 
@@ -287,7 +287,7 @@ quanlysanbong/
 │   ├── js/                            # JavaScript điều khiển AJAX, biểu đồ Chart.js, Modal
 │   ├── datsan/                        # Giao diện duyệt đơn, thu tiền mặt, báo bùng sân, modal hoàn tiền
 │   ├── sanbong/                       # Giao diện CRUD sân bóng, cấu hình ghép sân 5 & 7
-│   ├── khunggio/                      # Giao diện quản lý khung giờ, giá vàng, phụ thu cuối tuần
+│   ├── khunggio/                      # Giao diện quản lý khung giờ, giá vàng, giá sân 5 & sân 7 ghép
 │   ├── user/                          # Giao diện tra cứu khách hàng, nhật ký điểm, khóa tài khoản
 │   ├── doanhthu/                      # Giao diện dashboard doanh thu, biểu đồ, xuất file Excel
 │   └── danhgia/                       # Giao diện quản lý và kiểm duyệt đánh giá của khách
@@ -341,8 +341,8 @@ quanlysanbong/
 ├── models/                            # Lớp truy xuất dữ liệu (Prepared Statements 100%)
 │   ├── AuditLog.php                   # Ghi nhận nhật ký thao tác quản trị
 │   ├── DatSan.php                     # Xử lý nghiệp vụ đặt sân, khóa hàng, giữ chỗ 10p, hoàn tiền
-│   ├── DoanhThu.php                   # Thống kê số liệu doanh thu, tỷ lệ lấp đầy, xuất CSV
-│   ├── KhungGio.php                   # Quản lý khung giờ hoạt động, bảng giá, phụ thu cuối tuần
+│   ├── DoanhThu.php                   # Thống kê số liệu doanh thu, biểu đồ 7 ngày gần nhất
+│   ├── KhungGio.php                   # Quản lý khung giờ hoạt động, bảng giá sân 5 & sân 7
 │   ├── Notification.php               # Quản lý thông báo người dùng
 │   ├── Review.php                     # Quản lý nhận xét và đánh giá sao
 │   ├── SanBong.php                    # Quản lý sân bóng, quan hệ sân ghép 5 & 7
@@ -361,30 +361,34 @@ quanlysanbong/
 │   └── errors/                        # Giao diện trang lỗi 404, 403, 500
 │
 └── tester/                            # Thư mục kiểm thử phần mềm chuyên nghiệp (Xem tester/README.md)
+    ├── MA_TRAN_133_TEST_CASES.md      # Ma trận truy vết 133 ca kiểm thử Chương 2 (FR1–FR8)
     ├── 01_unit_test/                  # 88 PHPUnit Tests (100% Passed)
     ├── 02_api_test/                   # 25 Postman/Newman API Tests (100% Passed)
     ├── 03_e2e_ui_test/                # 12 Playwright E2E UI Tests (100% Passed)
     ├── 04_load_concurrency_test/      # Kịch bản kiểm thử tải & Race Condition Apache JMeter
-    └── 05_security_test/              # 9 Kịch bản kiểm toán an toàn thông tin OWASP (100% Passed)
+    ├── 05_security_test/              # 9 Kịch bản kiểm toán an toàn thông tin OWASP (100% Passed)
+    └── 06_code_coverage/              # Công cụ đo độ bao phủ dòng lệnh & nhánh rẽ ISTQB
 ```
 
 ---
 
 ## 🧪 9. HỆ THỐNG KIỂM THỬ PHẦN MỀM CHUYÊN NGHIỆP
 
-Nhằm phục vụ học phần **Kiểm thử phần mềm** và đáp ứng tiêu chuẩn chất lượng khắt khe của dự án doanh nghiệp, toàn bộ các kịch bản kiểm thử, ma trận test cases và 5 công cụ tự động hóa được quy hoạch bài bản trong thư mục `tester/`:
+Nhằm phục vụ học phần **Kiểm thử phần mềm** và đáp ứng tiêu chuẩn chất lượng khắt khe của dự án doanh nghiệp, toàn bộ các kịch bản kiểm thử, ma trận 133 ca kiểm thử Chương 2 (8 chức năng trọng tâm `FR1–FR8`) và 6 công cụ tự động hóa được quy hoạch bài bản trong thư mục `tester/`:
 
 ```text
 tester/
-├── 01_unit_test/              # Kiểm thử Hộp Trắng: PHPUnit 10.5 (88 Tests, 232 Assertions - 100% Pass)
-├── 02_api_test/                # Kiểm thử API: Postman & Newman (25 Requests, 34 Assertions - 100% Pass)
-├── 03_e2e_ui_test/             # Kiểm thử Giao diện E2E: Playwright (12 Luồng nghiệp vụ - 100% Pass)
-├── 04_load_concurrency_test/   # Kiểm thử Tải & Trùng Sân: Apache JMeter 5.6 (3 Test Plans)
-└── 05_security_test/           # Kiểm toán An toàn Thông tin: OWASP Automated Runner (9/9 Pass)
+├── MA_TRAN_133_TEST_CASES.md    # Ma trận truy vết 133 ca kiểm thử Chương 2 (FR1–FR8)
+├── 01_unit_test/                # Kiểm thử Hộp Trắng: PHPUnit 10.5 (88 Tests, 232 Assertions - 100% Pass)
+├── 02_api_test/                 # Kiểm thử API: Postman & Newman (25 Requests, 34 Assertions - 100% Pass)
+├── 03_e2e_ui_test/              # Kiểm thử Giao diện E2E: Playwright (12 Luồng nghiệp vụ - 100% Pass)
+├── 04_load_concurrency_test/    # Kiểm thử Tải & Trùng Sân: Apache JMeter 5.6 (3 Test Plans)
+├── 05_security_test/            # Kiểm toán An toàn Thông tin: OWASP Automated Runner (9/9 Pass)
+└── 06_code_coverage/            # Đo độ bao phủ nhánh/lệnh: Code Coverage Runner (92.9% Tổng hệ thống)
 ```
 
-👉 **Xem chi tiết Ma trận 98 Test Cases, Kịch bản kiểm thử 14 chức năng và Báo cáo kiểm thử tại:**  
-📖 **[Tài liệu kiểm thử phần mềm chi tiết (tester/README.md)](tester/README.md)**
+👉 **Xem chi tiết Ma trận 133 Test Cases Chương 2 (`FR1–FR8`), Kịch bản kiểm thử và Hướng dẫn chạy tự động tại:**  
+📖 **[Tài liệu kiểm thử phần mềm chi tiết (tester/README.md)](tester/README.md)** | 📊 **[Ma trận 133 ca kiểm thử (tester/MA_TRAN_133_TEST_CASES.md)](tester/MA_TRAN_133_TEST_CASES.md)**
 
 ---
 

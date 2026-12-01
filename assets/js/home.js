@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
     searchInput.addEventListener("input", function () {
       const clearBtn = document.getElementById("clearSearchBtn");
       if (clearBtn) {
-        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        clearBtn.style.display = this.value.length > 0 ? "flex" : "none";
       }
 
       clearTimeout(searchTimeout);
@@ -33,6 +33,30 @@ document.addEventListener("DOMContentLoaded", function () {
       }, 500);
     });
   }
+
+  document.getElementById("clearSearchBtn")?.addEventListener("click", clearSearch);
+  document.getElementById("filterToggleBtn")?.addEventListener("click", toggleFilterPanel);
+  document.getElementById("resetFiltersBtn")?.addEventListener("click", resetAllFilters);
+
+  document.querySelectorAll(".filter-pill[data-type]").forEach((pill) => {
+    pill.addEventListener("click", function () {
+      selectFilter(this.dataset.type, this.dataset.value, this);
+    });
+  });
+
+  document.getElementById("inputMinPrice")?.addEventListener("input", debounceApplyPriceFilter);
+  document.getElementById("inputMaxPrice")?.addEventListener("input", debounceApplyPriceFilter);
+
+  document.getElementById("paginationContainer")?.addEventListener("click", function (e) {
+    const pageLink = e.target.closest("a[data-page]");
+    if (pageLink) {
+      e.preventDefault();
+      const targetPage = parseInt(pageLink.dataset.page, 10);
+      if (!Number.isNaN(targetPage)) {
+        changePage(targetPage);
+      }
+    }
+  });
 });
 
 function toggleFilterPanel() {

@@ -104,21 +104,21 @@ $pending_bookings = DatSan::getRecentPending(4);
 </div>
 
 <!-- 2-COLUMN MAIN GRID (CHART & QUICK PENDING LIST) -->
-<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start;">
+<div class="dashboard-main-grid">
     
     <!-- LEFT: REVENUE CHART -->
     <div class="table-card">
         <div class="table-card-header">
             <div>
                 <h3 class="table-card-title">Doanh thu 7 ngày qua</h3>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Biến động doanh thu theo ngày (VNĐ)</p>
+                <p class="dashboard-chart-subtitle">Biến động doanh thu theo ngày (VNĐ)</p>
             </div>
-            <span style="font-size: 0.85rem; background: #f1f5f9; padding: 6px 12px; border-radius: 8px; font-weight: 600; color: #475569;">
+            <span class="dashboard-chart-badge">
                 7 ngày gần nhất
             </span>
         </div>
-        <div style="padding: 24px; min-height: 320px;">
-            <canvas id="revenueChart" style="max-height: 300px; width: 100%;"
+        <div class="dashboard-chart-wrap">
+            <canvas id="revenueChart" class="dashboard-revenue-canvas"
                     data-labels='<?php echo json_encode($labels); ?>' 
                     data-revenue='<?php echo json_encode($data_chart); ?>'>
             </canvas>
@@ -129,26 +129,26 @@ $pending_bookings = DatSan::getRecentPending(4);
     <div class="table-card">
         <div class="table-card-header">
             <h3 class="table-card-title">Đơn chờ duyệt</h3>
-            <a href="datsan/index.php?status=cho-xac-nhan" style="color: var(--primary); font-size: 0.85rem; font-weight: 700;">Xem tất cả</a>
+            <a href="datsan/index.php?status=cho-xac-nhan" class="dashboard-link-all">Xem tất cả</a>
         </div>
         
-        <div style="padding: 16px 20px;">
+        <div class="dashboard-pending-body">
             <?php if (!empty($pending_bookings)): ?>
-                <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="dashboard-pending-list">
                     <?php foreach($pending_bookings as $p): 
                         $first_letter = mb_substr(trim($p['ho_ten']), 0, 1, 'UTF-8');
                     ?>
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-light);">
-                        <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="dashboard-pending-item">
+                        <div class="dashboard-pending-user">
                             <div class="avatar-letter avatar-blue">
                                 <?php echo htmlspecialchars(mb_strtoupper($first_letter, 'UTF-8')); ?>
                             </div>
                             <div>
-                                <strong style="color: var(--text-heading); font-size: 0.9rem; display: block;"><?php echo htmlspecialchars($p['ho_ten']); ?></strong>
-                                <span style="font-size: 0.8rem; color: var(--text-muted);">
+                                <strong class="dashboard-pending-name"><?php echo htmlspecialchars($p['ho_ten']); ?></strong>
+                                <span class="dashboard-pending-pitch">
                                     <?php echo htmlspecialchars($p['ten_san']); ?><?php echo !empty($p['ten_san_con']) ? ' • '.$p['ten_san_con'] : ''; ?>
                                 </span>
-                                <div style="font-size: 0.75rem; color: var(--primary); font-weight: 600;">
+                                <div class="dashboard-pending-time">
                                     <?php echo date("H:i", strtotime($p['gio_bat_dau'])) . ' - ' . date("H:i", strtotime($p['gio_ket_thuc'])); ?> • <?php echo date("d/m", strtotime($p['ngay_dat'])); ?>
                                 </div>
                             </div>
@@ -158,7 +158,7 @@ $pending_bookings = DatSan::getRecentPending(4);
                             <a href="datsan/capnhat.php?id=<?php echo $p['dat_san_id']; ?>&action=xacnhan&status_return=tat_ca" class="btn-action-icon btn-accept" title="Duyệt đơn này">
                                 <i class="fas fa-check"></i>
                             </a>
-                            <a href="datsan/capnhat.php?id=<?php echo $p['dat_san_id']; ?>&action=huy&status_return=tat_ca" class="btn-action-icon btn-cancel" title="Hủy đơn này" onclick="return confirm('Hủy đơn đặt sân này?');">
+                            <a href="datsan/capnhat.php?id=<?php echo $p['dat_san_id']; ?>&action=huy&status_return=tat_ca" class="btn-action-icon btn-cancel" title="Hủy đơn này" data-confirm-native="Hủy đơn đặt sân này?">
                                 <i class="fas fa-times"></i>
                             </a>
                         </div>
@@ -166,14 +166,14 @@ $pending_bookings = DatSan::getRecentPending(4);
                     <?php endforeach; ?>
                 </div>
             <?php else: ?>
-                <div style="text-align: center; padding: 40px 10px; color: var(--text-muted);">
-                    <i class="fas fa-check-circle" style="font-size: 2rem; color: #10b981; margin-bottom: 8px;"></i>
-                    <p style="font-size: 0.9rem; font-weight: 500;">Hiện không có đơn nào chờ duyệt</p>
+                <div class="dashboard-empty-pending">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Hiện không có đơn nào chờ duyệt</p>
                 </div>
             <?php endif; ?>
 
-            <div style="margin-top: 18px;">
-                <a href="datsan/index.php" class="btn-outline-modern" style="width: 100%; justify-content: center; font-size: 0.85rem;">
+            <div class="dashboard-view-all-wrap">
+                <a href="datsan/index.php" class="btn-outline-modern btn-full-width">
                     Xem toàn bộ lịch đặt
                 </a>
             </div>

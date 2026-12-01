@@ -63,21 +63,21 @@ if ($khung_gio_id > 0 && $_SERVER['REQUEST_METHOD'] == 'POST') {
 </div>
 
 <?php if ($success): ?>
-    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-success">
+        <i class="fas fa-check-circle"></i>
         <span><?php echo htmlspecialchars($success); ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($error): ?>
-    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-md); padding: 14px 20px; margin-bottom: 20px; color: #b91c1c; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-exclamation-circle" style="font-size: 1.2rem;"></i>
+    <div class="admin-alert-banner is-error">
+        <i class="fas fa-exclamation-circle"></i>
         <span><?php echo htmlspecialchars($error); ?></span>
     </div>
 <?php endif; ?>
 
 <?php if ($kg): ?>
-    <div class="admin-form-card" style="max-width: 680px; margin: 0 auto;">
+    <div class="admin-form-card is-narrow">
         <form method="POST" action="sua.php?khung_gio_id=<?php echo $khung_gio_id; ?>">
             <?php echo function_exists("csrf_field") ? csrf_field() : ""; ?>
             
@@ -96,23 +96,23 @@ if ($khung_gio_id > 0 && $_SERVER['REQUEST_METHOD'] == 'POST') {
                 $is_san_5 = ($kg['loai_san'] == 'san_5');
                 $is_san_7 = ($kg['loai_san'] == 'san_7');
                 
-                $req_san_5 = ($is_san_7) ? "disabled readonly style='background-color: #f1f5f9; cursor: not-allowed; opacity: 0.6;'" : "required";
-                $req_san_7 = ($is_san_5) ? "disabled readonly style='background-color: #f1f5f9; cursor: not-allowed; opacity: 0.6;'" : "";
+                $req_san_5 = ($is_san_7) ? 'disabled readonly' : 'required';
+                $req_san_7 = ($is_san_5) ? 'disabled readonly' : '';
                 if ($kg['loai_san'] == 'san_7') {
-                    $req_san_7 = "required";
+                    $req_san_7 = 'required';
                 }
             ?>
             <div class="form-group">
-                <label class="form-label">Giá Sân 5 (VND) <?php echo $is_san_7 ? '' : '<span style="color:#ef4444;">*</span>'; ?></label>
-                <input type="number" name="gia_tien" value="<?php echo intval($kg['gia_tien']); ?>" min="0" step="1000" class="form-control" <?php echo $req_san_5; ?>>
+                <label class="form-label">Giá Sân 5 (VND) <?php echo $is_san_7 ? '' : '<span class="required-mark">*</span>'; ?></label>
+                <input type="number" name="gia_tien" value="<?php echo intval($kg['gia_tien']); ?>" min="0" step="1000" class="form-control <?php echo $is_san_7 ? 'is-disabled' : ''; ?>" <?php echo $req_san_5; ?>>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Giá Sân 7 (VND) <?php echo $kg['loai_san'] == 'san_7' ? '<span style="color:#ef4444;">*</span>' : ''; ?></label>
-                <input type="number" name="gia_tien_san_7" value="<?php echo !empty($kg['gia_tien_san_7']) ? intval($kg['gia_tien_san_7']) : ''; ?>" min="0" step="1000" class="form-control" <?php echo $req_san_7; ?>>
+                <label class="form-label">Giá Sân 7 (VND) <?php echo $kg['loai_san'] == 'san_7' ? '<span class="required-mark">*</span>' : ''; ?></label>
+                <input type="number" name="gia_tien_san_7" value="<?php echo !empty($kg['gia_tien_san_7']) ? intval($kg['gia_tien_san_7']) : ''; ?>" min="0" step="1000" class="form-control <?php echo $is_san_5 ? 'is-disabled' : ''; ?>" <?php echo $req_san_7; ?>>
             </div>
 
-            <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <div class="form-actions-row">
                 <button type="submit" class="btn-primary-modern">
                     Lưu Thay Đổi
                 </button>

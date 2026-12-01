@@ -311,3 +311,196 @@
     font-size: 0.9rem;
     font-weight: 600;
 }
+
+/* Shared Admin Alert Banners */
+.admin-alert-banner {
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.admin-alert-banner.is-compact {
+    padding: 12px 18px;
+}
+.admin-alert-banner i {
+    font-size: 1.2rem;
+}
+.admin-alert-banner.is-compact i {
+    font-size: 1.1rem;
+}
+.admin-alert-banner.is-success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #047857;
+}
+.admin-alert-banner.is-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+/* Shared Action Button Utilities */
+.action-buttons-group.is-centered {
+    justify-content: center;
+}
+.inline-action-form {
+    display: inline;
+}
+.btn-icon-reset {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.btn-action-icon.btn-rep-history {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+.btn-action-icon.btn-rep-adjust {
+    background: #f0fdfa;
+    color: #0d9488;
+    border: 1px solid #99f6e4;
+}
+.btn-action-icon.btn-refund-warn {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+.btn-action-danger {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-action-danger:hover {
+    background: #fecaca;
+}
+
+/* Shared Toolbars & Date Filters */
+.table-toolbar-filter {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.filter-date-wrap {
+    position: relative;
+}
+.filter-date-input {
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    outline: none;
+    font-weight: 500;
+    color: var(--text-heading);
+}
+.btn-filter-compact {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+.btn-filter-clear {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    color: #ef4444;
+}
+
+/* Shared Stars & Text Marks */
+.star-filled {
+    color: #f59e0b;
+}
+.star-empty {
+    color: #cbd5e1;
+}
+.required-mark {
+    color: #ef4444;
+}
+
+/* Shared Admin Modal Overlays & Dialogs */
+.admin-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+.admin-modal-backdrop.is-top {
+    z-index: 99999;
+}
+.admin-modal-backdrop.is-dark {
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99999;
+}
+.admin-modal-backdrop.is-open {
+    display: flex;
+}
+.admin-modal-panel {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    animation: modalFadeIn 0.2s ease;
+    width: 95%;
+    margin: 20px;
+}
+.admin-modal-panel.is-lg {
+    max-width: 820px;
+}
+.admin-modal-panel.is-sm {
+    max-width: 480px;
+}
+.admin-modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+}
+.admin-modal-head.is-lg {
+    padding: 18px 24px;
+}
+.admin-modal-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.admin-modal-head.is-lg h3 {
+    font-size: 1.15rem;
+}
+.admin-modal-head h3 i {
+    color: #0d9488;
+}
+.admin-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #64748b;
+    cursor: pointer;
+    line-height: 1;
+}
+.admin-modal-foot {
+    padding: 14px 24px;
+    border-top: 1px solid #e2e8f0;
+    text-align: right;
+    background: #f8fafc;
+}
+.admin-modal-btn-sm {
+    padding: 8px 18px;
+    font-size: 0.88rem;
+}

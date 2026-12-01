@@ -7,12 +7,12 @@
 <?php if (!empty($san_bongs) && count($san_bongs) > 0): ?>
     <?php foreach($san_bongs as $row): ?>
     <div class="san-card">
-        <a href="index.php?controller=Home&action=detail&san_id=<?php echo $row['san_id']; ?>" style="display:block;position:relative;">
-            <img src="images/san_bong/<?php echo $row['san_id']; ?>.jpg" alt="<?php echo htmlspecialchars($row['ten_san']); ?>" onerror="this.src='images/placeholder.png'">
+        <a href="index.php?controller=Home&action=detail&san_id=<?php echo $row['san_id']; ?>" class="pitch-img-link">
+            <img src="images/san_bong/<?php echo $row['san_id']; ?>.jpg" alt="<?php echo htmlspecialchars($row['ten_san']); ?>" data-fallback-src="images/placeholder.png">
         </a>
         
         <div class="pitch-card-body">
-            <a href="index.php?controller=Home&action=detail&san_id=<?php echo $row['san_id']; ?>" style="text-decoration:none; color:inherit;">
+            <a href="index.php?controller=Home&action=detail&san_id=<?php echo $row['san_id']; ?>" class="pitch-title-link">
                 <h2 class="pitch-card-title"><?php echo htmlspecialchars($row['ten_san']); ?></h2>
             </a>
 
@@ -45,12 +45,12 @@
             
             <div class="address-container">
                 <p class="address-line">
-                    <i class="fas fa-map-marker-alt" style="color: #ef4444; margin-top: 3px;"></i> 
+                    <i class="fas fa-map-marker-alt address-pin-icon"></i> 
                     <span><?php echo htmlspecialchars($row['dia_chi']); ?></span>
                 </p>
     
                 <a href="<?php echo $google_maps_link; ?>" target="_blank" class="btn-map-small" title="Xem vị trí trên bản đồ">
-                    <img src="assets/images/google_maps_icon.svg" alt="Google Maps" style="width: 20px; height: 20px; object-fit: contain;">
+                    <img src="assets/images/google_maps_icon.svg" alt="Google Maps" class="map-icon-img">
                 </a>
             </div>
 

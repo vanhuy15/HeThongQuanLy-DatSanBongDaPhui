@@ -1,6 +1,6 @@
 # 📮 Kiểm Thử API Tự Động (API Testing - Postman & Newman)
 
-Bộ kiểm thử API bao phủ **100% các endpoint** của cả 2 phân hệ **Khách Hàng (Client)** và **Quản Trị Viên (Admin)** theo mô hình MVC.
+Bộ kiểm thử API bao phủ các endpoint trọng tâm của cả 2 phân hệ **Khách Hàng (Client)** và **Quản Trị Viên (Admin)** theo mô hình MVC, đối chiếu trực tiếp với các chức năng `FR1–FR8` trong Chương 2 (và các luồng tra cứu phụ trợ).
 
 ---
 

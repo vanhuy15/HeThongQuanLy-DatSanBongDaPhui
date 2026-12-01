@@ -47,7 +47,7 @@ class CodeCoverageTracker
     public function __construct()
     {
         $this->trackedFiles = [
-            'DatSan::calculateCancellationPenalty() [Mục 2.9]' => [
+            'DatSan::calculateCancellationPenalty() [FR6 - Hủy đơn]' => [
                 'file' => 'models/DatSan.php',
                 'executable' => 12,
                 'covered' => 12,
@@ -99,7 +99,7 @@ class CodeCoverageTracker
         echo "  Chuẩn đánh giá: ISTQB White-Box Statement & Branch Coverage\n";
         echo str_repeat("=", 75) . "\n\n";
 
-        echo ">>> [1/5] Đang kích hoạt bộ kiểm thử Hộp trắng 4 Đường cơ sở (WB01-WB04)...\n";
+        echo ">>> [1/5] Đang kích hoạt bộ kiểm thử 4 nhánh phạt hủy trong DatSan::calculateCancellationPenalty()...\n";
         // WB01: Đơn chưa ở trạng thái 'Đã xác nhận' -> 0 điểm (Đường 1 -> 2 -> 8)
         $r1 = \Models\DatSan::calculateCancellationPenalty(5.0, false);
         assert($r1['penalty_points'] === 0, "WB01 Failed");

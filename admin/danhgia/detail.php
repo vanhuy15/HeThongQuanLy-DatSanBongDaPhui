@@ -82,24 +82,24 @@ include '../header_admin.php';
 ?>
 
 <!-- PAGE HEADER -->
-<div class="page-header" style="margin-bottom: 1.5rem;">
+<div class="page-header mb-lg">
     <div>
-        <a href="index.php" class="btn-back" style="margin-bottom: 0.75rem;">
+        <a href="index.php" class="btn-back mb-sm">
             <i class="fas fa-arrow-left"></i> Quay lại danh sách
         </a>
-        <h1 class="page-title" style="margin-top: 0.25rem;">
+        <h1 class="page-title mt-xs">
             Nhận xét: <?php echo htmlspecialchars($san['ten_san']); ?>
         </h1>
         <p class="page-subtitle">
-            <i class="fas fa-map-marker-alt" style="margin-right: 4px; color: var(--primary);"></i>
+            <i class="fas fa-map-marker-alt pin-icon"></i>
             <?php echo htmlspecialchars($san['dia_chi'] ?? ''); ?>
         </p>
     </div>
 </div>
 
 <?php if (isset($_GET['deleted'])): ?>
-    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 12px 18px; margin-bottom: 20px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 10px;">
-        <i class="fas fa-check-circle" style="font-size: 1.1rem;"></i>
+    <div class="admin-alert-banner is-compact is-success">
+        <i class="fas fa-check-circle"></i>
         <span>Đã xóa đánh giá thành công.</span>
     </div>
 <?php endif; ?>
@@ -111,9 +111,9 @@ include '../header_admin.php';
         <div class="big-stars">
             <?php for ($s = 1; $s <= 5; $s++): ?>
                 <?php if ($s <= round($san['avg_rating'])): ?>
-                    <i class="fas fa-star" style="color: #f59e0b;"></i>
+                    <i class="fas fa-star star-filled"></i>
                 <?php else: ?>
-                    <i class="far fa-star" style="color: #cbd5e1;"></i>
+                    <i class="far fa-star star-empty"></i>
                 <?php endif; ?>
             <?php endfor; ?>
         </div>
@@ -125,7 +125,7 @@ include '../header_admin.php';
             <div class="bar-row">
                 <span class="lbl"><?php echo $s; ?> <i class="fas fa-star"></i></span>
                 <div class="bar-bg">
-                    <div class="bar-fill" style="width: <?php echo $pct; ?>%;"></div>
+                    <div class="bar-fill" data-width-pct="<?php echo $pct; ?>"></div>
                 </div>
                 <span class="bar-cnt"><?php echo $star_dist[$s]; ?></span>
             </div>
@@ -137,7 +137,7 @@ include '../header_admin.php';
 <div class="table-card">
     <div class="table-card-header">
         <h3 class="table-card-title">
-            <i class="fas fa-comments" style="color: var(--primary); margin-right: 6px;"></i>
+            <i class="fas fa-comments comments-icon"></i>
             Danh sách ý kiến &amp; phản hồi từ khách hàng (<?php echo $total; ?>)
         </h3>
     </div>
@@ -146,61 +146,61 @@ include '../header_admin.php';
         <table class="admin-table">
             <thead>
                 <tr>
-                    <th style="width: 50px;">#</th>
+                    <th class="th-w-50">#</th>
                     <th>KHÁCH HÀNG</th>
-                    <th style="width: 140px;">ĐÁNH GIÁ</th>
+                    <th class="th-w-140">ĐÁNH GIÁ</th>
                     <th>NỘI DUNG NHẬN XÉT</th>
-                    <th style="width: 140px;">NGÀY GỬI</th>
-                    <th style="width: 70px; text-align: center;">XÓA</th>
+                    <th class="th-w-140">NGÀY GỬI</th>
+                    <th class="th-w-70">XÓA</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (!empty($reviews)): ?>
                     <?php foreach ($reviews as $i => $rv): ?>
                     <tr>
-                        <td style="color: var(--text-muted); font-weight: 600;">
+                        <td class="rv-index-td">
                             <?php echo $offset + $i + 1; ?>
                         </td>
                         <td>
-                            <div style="display: flex; align-items: center; gap: 10px;">
+                            <div class="rv-customer-cell">
                                 <img src="../../<?php echo htmlspecialchars($rv['avatar'] ?: 'images/avatar/default_avatar.svg'); ?>"
-                                     style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid #e2e8f0;"
+                                     class="rv-customer-avatar"
                                      alt="Avatar"
-                                     onerror="this.src='../../images/avatar/default_avatar.svg'">
+                                     data-fallback-src="../../images/avatar/default_avatar.svg">
                                 <div>
-                                    <div style="font-weight: 700; color: var(--text-heading); font-size: 0.92rem;">
+                                    <div class="rv-customer-name">
                                         <?php echo htmlspecialchars($rv['ho_ten']); ?>
                                     </div>
-                                    <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                    <div class="rv-customer-phone">
                                         <?php echo htmlspecialchars($rv['sdt'] ?? ''); ?>
                                     </div>
                                 </div>
                             </div>
                         </td>
                         <td>
-                            <div style="font-size: 0.95rem; display: flex; align-items: center; gap: 3px;" title="<?php echo $rv['so_sao']; ?>/5 sao">
+                            <div class="rv-stars-cell" title="<?php echo $rv['so_sao']; ?>/5 sao">
                                 <?php for ($s = 1; $s <= 5; $s++): ?>
                                     <?php if ($s <= $rv['so_sao']): ?>
-                                        <i class="fas fa-star" style="color: #f59e0b;"></i>
+                                        <i class="fas fa-star star-filled"></i>
                                     <?php else: ?>
-                                        <i class="far fa-star" style="color: #cbd5e1;"></i>
+                                        <i class="far fa-star star-empty"></i>
                                     <?php endif; ?>
                                 <?php endfor; ?>
                             </div>
                         </td>
                         <td>
-                            <div style="max-width: 400px; word-break: break-word; color: var(--text-body); font-size: 0.9rem; line-height: 1.45;">
-                                <?php echo !empty($rv['noi_dung']) ? nl2br(htmlspecialchars($rv['noi_dung'])) : '<em style="color: var(--text-subtle);">Không có lời nhận xét</em>'; ?>
+                            <div class="rv-content-box">
+                                <?php echo !empty($rv['noi_dung']) ? nl2br(htmlspecialchars($rv['noi_dung'])) : '<em class="rv-empty-comment">Không có lời nhận xét</em>'; ?>
                             </div>
                         </td>
-                        <td style="white-space: nowrap; color: var(--text-muted); font-size: 0.85rem;">
+                        <td class="rv-date-td">
                             <?php echo date('d/m/Y H:i', strtotime($rv['ngay_tao'])); ?>
                         </td>
-                        <td style="text-align: center;">
-                            <form method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa đánh giá này không?');" style="display: inline;">
+                        <td class="col-center">
+                            <form method="POST" data-confirm-native="Bạn có chắc chắn muốn xóa đánh giá này không?" class="inline-action-form">
                                 <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
                                 <input type="hidden" name="delete_id" value="<?php echo $rv['danh_gia_id']; ?>">
-                                <button type="submit" class="btn-action-danger" title="Xóa nhận xét" style="padding: 6px 10px; font-size: 0.85rem; background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; border-radius: 6px; cursor: pointer; transition: all 0.2s;">
+                                <button type="submit" class="btn-action-danger" title="Xóa nhận xét">
                                     <i class="fas fa-trash-alt"></i>
                                 </button>
                             </form>
@@ -209,7 +209,7 @@ include '../header_admin.php';
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 40px;">
+                        <td colspan="6" class="admin-empty-td is-compact">
                             Sân bóng này chưa có nhận xét nào.
                         </td>
                     </tr>
@@ -221,11 +221,11 @@ include '../header_admin.php';
     <?php if ($total_pages > 1): 
         $pagination_range = function_exists('get_pagination_range') ? get_pagination_range($page, $total_pages, 1) : range(1, $total_pages);
     ?>
-        <div style="padding: 16px 20px; border-top: 1px solid #f1f5f9; display: flex; justify-content: center;">
+        <div class="admin-table-footer is-center">
             <div class="pagi">
                 <?php if ($page > 1): ?>
                     <a href="?id=<?php echo $san_id; ?>&p=<?php echo $page - 1; ?>" class="admin-page-btn" title="Trang trước">
-                        <i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-left"></i>
                     </a>
                 <?php endif; ?>
                 <?php foreach ($pagination_range as $p): ?>
@@ -239,7 +239,7 @@ include '../header_admin.php';
                 <?php endforeach; ?>
                 <?php if ($page < $total_pages): ?>
                     <a href="?id=<?php echo $san_id; ?>&p=<?php echo $page + 1; ?>" class="admin-page-btn" title="Trang sau">
-                        <i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i>
+                        <i class="fas fa-chevron-right"></i>
                     </a>
                 <?php endif; ?>
             </div>

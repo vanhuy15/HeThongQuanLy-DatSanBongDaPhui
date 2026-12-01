@@ -165,6 +165,23 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   if (document.getElementById("schedule-container")) {
+    const scheduleContainer = document.getElementById("schedule-container");
+
+    // Event delegation cho nút chuyển Sân 5 / Sân 7 và form Đặt Ngay
+    scheduleContainer.addEventListener("click", function (e) {
+      const modeBtn = e.target.closest("[data-booking-mode]");
+      if (modeBtn) {
+        switchBookingMode(modeBtn.dataset.bookingMode);
+      }
+    });
+
+    scheduleContainer.addEventListener("submit", function (e) {
+      const form = e.target.closest("form.booking-slot-form");
+      if (form) {
+        submitBooking(e, form);
+      }
+    });
+
     loadSchedule();
     // Tự động kiểm tra và cập nhật sơ đồ sân mỗi 8 giây (tự động nhả sân vàng thành sân xanh khi hết 10 phút)
     setInterval(function () {

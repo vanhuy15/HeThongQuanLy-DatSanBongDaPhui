@@ -18,8 +18,8 @@
         <p class="auth-subtitle">Chào mừng bạn quay trở lại!</p>
 
         <?php if(isset($success) && $success): ?>
-            <div class="success-box" style="background: #ecfdf5; color: #047857; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; border: 1px solid #a7f3d0;">
-                <i class="fas fa-check-circle" style="font-size: 1.2rem;"></i> <?php echo htmlspecialchars($success); ?>
+            <div class="success-box">
+                <i class="fas fa-check-circle"></i> <?php echo htmlspecialchars($success); ?>
             </div>
         <?php endif; ?>
         <?php if(isset($error) && $error): ?>
@@ -37,7 +37,7 @@
             <div class="input-group">
                 <i class="fas fa-key"></i>
                 <input type="password" name="password" id="password" class="has-toggle" placeholder="Mật khẩu" required>
-                <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('password', this)" aria-label="Hiện mật khẩu" tabindex="-1" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; font-size: 1.15rem; padding: 4px; z-index: 10; display: inline-flex; align-items: center; justify-content: center;">
+                <button type="button" class="btn-toggle-pass" data-target="password" aria-label="Hiện mật khẩu" tabindex="-1">
                     <i class="fas fa-eye"></i>
                 </button>
             </div>

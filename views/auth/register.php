@@ -41,14 +41,14 @@
                 <div class="input-group">
                     <i class="fas fa-key"></i>
                     <input type="password" name="mat_khau" id="mat_khau" class="has-toggle" placeholder="Mật khẩu (từ 6 ký tự)" required minlength="6">
-                    <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('mat_khau', this)" aria-label="Hiện mật khẩu" tabindex="-1" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; font-size: 1.15rem; padding: 4px; z-index: 10; display: inline-flex; align-items: center; justify-content: center;">
+                    <button type="button" class="btn-toggle-pass" data-target="mat_khau" aria-label="Hiện mật khẩu" tabindex="-1">
                         <i class="fas fa-eye"></i>
                     </button>
                 </div>
                 <div class="input-group">
                     <i class="fas fa-key"></i>
                     <input type="password" name="nhap_lai_mat_khau" id="nhap_lai_mat_khau" class="has-toggle" placeholder="Nhập lại mật khẩu" required minlength="6">
-                    <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('nhap_lai_mat_khau', this)" aria-label="Hiện mật khẩu" tabindex="-1" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; font-size: 1.15rem; padding: 4px; z-index: 10; display: inline-flex; align-items: center; justify-content: center;">
+                    <button type="button" class="btn-toggle-pass" data-target="nhap_lai_mat_khau" aria-label="Hiện mật khẩu" tabindex="-1">
                         <i class="fas fa-eye"></i>
                     </button>
                 </div>

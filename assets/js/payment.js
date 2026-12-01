@@ -40,6 +40,29 @@ function initPaymentView() {
   document.querySelectorAll('input[name="phuong_thuc"]').forEach((radio) => {
     radio.addEventListener("change", toggleQR);
   });
+
+  // Bind payment method cards via data attribute
+  document.querySelectorAll(".payment-card[data-payment-method]").forEach((card) => {
+    card.addEventListener("click", function () {
+      selectPaymentMethod(this.dataset.paymentMethod);
+    });
+  });
+
+  // Bind VietQR copy buttons via data attribute
+  document.querySelectorAll(".qr-copy-btn[data-copy-target]").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      copyText(this.dataset.copyTarget, this);
+    });
+  });
+
+  // Start automatic webhook payment status polling if active booking form is present
+  const bookingForm = document.getElementById("formThanhToan");
+  if (bookingForm && bookingForm.dataset.bookingId) {
+    const datSanId = parseInt(bookingForm.dataset.bookingId, 10);
+    if (datSanId > 0) {
+      startPaymentStatusPolling(datSanId);
+    }
+  }
 }
 
 function selectPaymentMethod(type) {
@@ -79,27 +102,26 @@ function toggleQR() {
   }
 
   if (!pt) {
-    if (emptyGuideBox) emptyGuideBox.style.display = "flex";
-    if (qrBox) qrBox.style.display = "none";
-    if (cashGuideBox) cashGuideBox.style.display = "none";
-    if (btnWrapper) btnWrapper.style.display = "none";
+    if (emptyGuideBox) emptyGuideBox.classList.remove("is-hidden");
+    if (qrBox) qrBox.classList.add("is-hidden");
+    if (cashGuideBox) cashGuideBox.classList.add("is-hidden");
+    if (btnWrapper) btnWrapper.classList.add("is-hidden");
     return;
   }
 
-  if (emptyGuideBox) emptyGuideBox.style.display = "none";
+  if (emptyGuideBox) emptyGuideBox.classList.add("is-hidden");
 
   if (pt === "chuyen_khoan") {
-    if (qrBox) qrBox.style.display = "block";
-    if (cashGuideBox) cashGuideBox.style.display = "none";
+    if (qrBox) qrBox.classList.remove("is-hidden");
+    if (cashGuideBox) cashGuideBox.classList.add("is-hidden");
     // Ẩn hoàn toàn nút xác nhận chuyển khoản thủ công, vì QR tự động xác nhận qua SePAY Webhook
-    if (btnWrapper) btnWrapper.style.display = "none";
+    if (btnWrapper) btnWrapper.classList.add("is-hidden");
   } else if (pt === "tien_mat") {
-    if (qrBox) qrBox.style.display = "none";
-    if (cashGuideBox) cashGuideBox.style.display = "flex";
+    if (qrBox) qrBox.classList.add("is-hidden");
+    if (cashGuideBox) cashGuideBox.classList.remove("is-hidden");
     // Chỉ hiển thị nút xác nhận đặt sân khi người dùng chọn Tiền mặt
     if (btnWrapper) {
-      btnWrapper.style.display = "block";
-      btnWrapper.style.textAlign = "center";
+      btnWrapper.classList.remove("is-hidden");
     }
     if (btnText) btnText.textContent = "Xác nhận đặt sân";
     if (submitBtn) {

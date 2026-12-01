@@ -226,11 +226,7 @@ function renderUserRepPage(page) {
 
   rows.forEach(function (r) {
     var idx = parseInt(r.getAttribute("data-index"));
-    if (idx >= start && idx <= end) {
-      r.style.display = "";
-    } else {
-      r.style.display = "none";
-    }
+    r.classList.toggle("is-hidden", !(idx >= start && idx <= end));
   });
 
   var info = document.getElementById("userRepPaginationInfo");
@@ -248,20 +244,13 @@ function renderUserRepPage(page) {
   // Prev Button
   var prevBtn = document.createElement("button");
   prevBtn.type = "button";
-  prevBtn.innerHTML = '<i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>';
+  prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
   prevBtn.title = "Trang trước";
   prevBtn.disabled = userRepCurrentPage === 1;
-  prevBtn.style.cssText =
-    "min-width: 32px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: " +
-    (userRepCurrentPage === 1 ? "#f8fafc" : "#ffffff") +
-    "; color: " +
-    (userRepCurrentPage === 1 ? "#94a3b8" : "#334155") +
-    "; cursor: " +
-    (userRepCurrentPage === 1 ? "not-allowed" : "pointer") +
-    "; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;";
-  prevBtn.onclick = function () {
+  prevBtn.className = "rep-pagi-btn is-nav";
+  prevBtn.addEventListener("click", function () {
     if (userRepCurrentPage > 1) renderUserRepPage(userRepCurrentPage - 1);
-  };
+  });
   container.appendChild(prevBtn);
 
   // Page numbers (Sliding Window Pagination: 1, 2, ... 6)
@@ -286,7 +275,7 @@ function renderUserRepPage(page) {
     if (item === '...') {
       var dot = document.createElement("span");
       dot.innerText = "...";
-      dot.style.cssText = "min-width: 28px; height: 32px; display: inline-flex; align-items: center; justify-content: center; color: #94a3b8; font-weight: 700; font-size: 0.85rem; user-select: none;";
+      dot.className = "rep-pagi-dots";
       container.appendChild(dot);
     } else {
       var pageNum = item;
@@ -294,19 +283,10 @@ function renderUserRepPage(page) {
       pageBtn.type = "button";
       pageBtn.innerText = pageNum;
       var isActive = pageNum === userRepCurrentPage;
-      pageBtn.style.cssText =
-        "min-width: 32px; height: 32px; padding: 0 8px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; border: 1px solid " +
-        (isActive ? "#0d9488" : "#e2e8f0") +
-        "; background: " +
-        (isActive ? "#0d9488" : "#ffffff") +
-        "; color: " +
-        (isActive ? "#ffffff" : "#334155") +
-        "; box-shadow: " +
-        (isActive ? "0 2px 4px rgba(13, 148, 136, 0.2)" : "none") +
-        "; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;";
-      pageBtn.onclick = (function (pVal) {
+      pageBtn.className = "rep-pagi-btn" + (isActive ? " is-active" : "");
+      pageBtn.addEventListener("click", (function (pVal) {
         return function () { renderUserRepPage(pVal); };
-      })(pageNum);
+      })(pageNum));
       container.appendChild(pageBtn);
     }
   });
@@ -314,38 +294,46 @@ function renderUserRepPage(page) {
   // Next Button
   var nextBtn = document.createElement("button");
   nextBtn.type = "button";
-  nextBtn.innerHTML = '<i class="fas fa-chevron-right" style="font-size: 0.75rem;"></i>';
+  nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
   nextBtn.title = "Trang sau";
   nextBtn.disabled = userRepCurrentPage === totalPages;
-  nextBtn.style.cssText =
-    "min-width: 32px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: " +
-    (userRepCurrentPage === totalPages ? "#f8fafc" : "#ffffff") +
-    "; color: " +
-    (userRepCurrentPage === totalPages ? "#94a3b8" : "#334155") +
-    "; cursor: " +
-    (userRepCurrentPage === totalPages ? "not-allowed" : "pointer") +
-    "; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s;";
-  nextBtn.onclick = function () {
+  nextBtn.className = "rep-pagi-btn is-nav";
+  nextBtn.addEventListener("click", function () {
     if (userRepCurrentPage < totalPages)
       renderUserRepPage(userRepCurrentPage + 1);
-  };
+  });
   container.appendChild(nextBtn);
 }
 
 function openUserReputationModal() {
   var modal = document.getElementById("userReputationModal");
   if (modal) {
-    modal.style.display = "flex";
+    modal.classList.add("is-open");
     renderUserRepPage(1);
   }
 }
 
 function closeUserReputationModal() {
   var modal = document.getElementById("userReputationModal");
-  if (modal) modal.style.display = "none";
+  if (modal) modal.classList.remove("is-open");
 }
 
 function initReputationModalEvents() {
+  var openBtn = document.getElementById("openUserRepModalBtn");
+  if (openBtn) {
+    openBtn.addEventListener("click", openUserReputationModal);
+  }
+
+  document.querySelectorAll("[data-close-rep-modal]").forEach(function (btn) {
+    btn.addEventListener("click", closeUserReputationModal);
+  });
+
+  document.querySelectorAll(".btn-toggle-pass-inline[data-toggle-pass]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      togglePasswordVisibility(this.dataset.togglePass, this);
+    });
+  });
+
   window.addEventListener("click", function (e) {
     var modal = document.getElementById("userReputationModal");
     if (modal && e.target === modal) {

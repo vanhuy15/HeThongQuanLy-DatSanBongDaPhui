@@ -1,6 +1,6 @@
 # 🛡️ Kiểm Thử Bảo Mật Ứng Dụng (Security Testing - OWASP ZAP & Automated Auditor)
 
-Hệ thống kiểm thử an ninh mạng toàn diện cho ứng dụng Quản lý Sân bóng theo chuẩn **OWASP Top 10**.
+Hệ thống kiểm thử an ninh mạng toàn diện cho ứng dụng Quản lý Sân bóng theo chuẩn **OWASP Top 10** (phục vụ kiểm chứng bảo mật cho `FR1` xác thực, `FR6` IDOR hủy đơn, `FR7` RBAC quản trị và bảo vệ toàn hệ thống).
 
 ---
 
@@ -23,6 +23,8 @@ Hệ thống kiểm thử an ninh mạng toàn diện cho ứng dụng Quản l�
 ## 🚀 2. Hướng Dẫn Chạy Kiểm Thử Bảo Mật
 
 ### Cách 1: Chạy công cụ kiểm thử tự động (Automated Security Runner)
+> **Lưu ý:** Cần khởi động **Apache và MySQL trên XAMPP** trước khi chạy vì script gửi request HTTP trực tiếp tới `http://localhost/quanlysanbong`.
+
 Chạy script kiểm tra trực tiếp qua CLI:
 ```bash
 npm run test:security

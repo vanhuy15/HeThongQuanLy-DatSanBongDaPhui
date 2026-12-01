@@ -29,7 +29,7 @@
                 <i class="fas fa-key"></i>
                 <input type="password" name="mat_khau_moi" id="mat_khau_moi" class="has-toggle"
                        placeholder="Mật khẩu mới (từ 6 ký tự)" required minlength="6">
-                <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('mat_khau_moi', this)" aria-label="Hiện mật khẩu" tabindex="-1" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; font-size: 1.15rem; padding: 4px; z-index: 10; display: inline-flex; align-items: center; justify-content: center;">
+                <button type="button" class="btn-toggle-pass" data-target="mat_khau_moi" aria-label="Hiện mật khẩu" tabindex="-1">
                     <i class="fas fa-eye"></i>
                 </button>
             </div>
@@ -38,7 +38,7 @@
                 <i class="fas fa-key"></i>
                 <input type="password" name="xac_nhan_mat_khau" id="xac_nhan_mat_khau" class="has-toggle"
                        placeholder="Nhập lại mật khẩu mới" required minlength="6">
-                <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('xac_nhan_mat_khau', this)" aria-label="Hiện mật khẩu" tabindex="-1" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b; font-size: 1.15rem; padding: 4px; z-index: 10; display: inline-flex; align-items: center; justify-content: center;">
+                <button type="button" class="btn-toggle-pass" data-target="xac_nhan_mat_khau" aria-label="Hiện mật khẩu" tabindex="-1">
                     <i class="fas fa-eye"></i>
                 </button>
             </div>
@@ -46,9 +46,9 @@
             <button type="submit" class="btn-auth">Lưu mật khẩu mới</button>
         </form>
         <?php else: ?>
-        <div style="text-align: center; padding: 1rem 0;">
-            <p style="color: #ef4444; margin-bottom: 1rem;">Link đã hết hạn hoặc không hợp lệ.</p>
-            <a href="index.php?controller=Auth&action=forgotPassword" class="btn-auth" style="display: inline-block; text-decoration: none;">
+        <div class="reset-invalid-box">
+            <p class="reset-invalid-text">Link đã hết hạn hoặc không hợp lệ.</p>
+            <a href="index.php?controller=Auth&action=forgotPassword" class="btn-auth btn-auth-inline">
                 Gửi lại yêu cầu
             </a>
         </div>

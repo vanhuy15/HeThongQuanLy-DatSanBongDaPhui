@@ -62,6 +62,10 @@
     color: var(--primary-color, #0d9488);
 }
 
+.pagination a i {
+    font-size: 0.75rem;
+}
+
 .pagination .pagination-ellipsis {
     display: inline-flex;
     align-items: center;

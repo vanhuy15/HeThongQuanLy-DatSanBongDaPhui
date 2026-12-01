@@ -69,7 +69,7 @@ $current_uri = $_SERVER['REQUEST_URI'];
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     
     <!-- Admin Master CSS -->
-    <link rel="stylesheet" href="/quanlysanbong/admin/style_admin.css?v=1.0.2">
+    <link rel="stylesheet" href="/quanlysanbong/admin/style_admin.css?v=1.0.3">
 </head>
 <body>
 
@@ -148,7 +148,7 @@ $current_uri = $_SERVER['REQUEST_URI'];
         
         <!-- NÚT ĐĂNG XUẤT ĐÁY SIDEBAR GÓC TRÁI -->
         <div class="sidebar-footer">
-            <a href="/quanlysanbong/admin/logout.php" class="btn-logout" title="Đăng xuất khỏi hệ thống" onclick="handleAdminLogout(event, this.href);">
+            <a href="/quanlysanbong/admin/logout.php" class="btn-logout" id="adminLogoutBtn" title="Đăng xuất khỏi hệ thống">
                 <i class="fas fa-sign-out-alt fa-fw"></i>
                 <span class="text">Đăng xuất</span>
             </a>
@@ -164,17 +164,17 @@ $current_uri = $_SERVER['REQUEST_URI'];
                 
                 <!-- NOTIFICATION BELL & POPUP (ĐỒNG BỘ CẤU TRÚC 100% VỚI USER) -->
                 <div class="nav-notification-item" id="notifDropdownWrapper">
-                    <button type="button" class="btn-notification-bell" id="notifBellBtn" title="Thông báo" onclick="toggleNotifDropdown(event)">
+                    <button type="button" class="btn-notification-bell" id="notifBellBtn" title="Thông báo">
                         <i class="far fa-bell"></i>
-                        <span class="notification-badge" id="adminNotifBadge" style="<?php echo ($badge_count_cho > 0) ? 'display:flex;' : 'display:none;'; ?>">
+                        <span class="notification-badge <?php echo ($badge_count_cho > 0) ? '' : 'is-hidden'; ?>" id="adminNotifBadge">
                             <?php echo $badge_count_cho > 99 ? '99+' : $badge_count_cho; ?>
                         </span>
                     </button>
                     
                     <div class="notification-dropdown-menu" id="notifDropdownMenu">
                         <div class="notification-header">
-                            <div class="notif-title"><i class="fas fa-bell" style="color: var(--primary);"></i> Thông báo</div>
-                            <button type="button" class="btn-mark-all-read" onclick="markAllAdminNotificationsRead(event)">Đã đọc tất cả</button>
+                            <div class="notif-title"><i class="fas fa-bell"></i> Thông báo</div>
+                            <button type="button" class="btn-mark-all-read" id="markAllAdminNotifsBtn">Đã đọc tất cả</button>
                         </div>
                         
                         <div class="notification-list">
@@ -194,9 +194,9 @@ $current_uri = $_SERVER['REQUEST_URI'];
                                         <div class="notif-item-title">
                                             <strong><?php echo htmlspecialchars($nf['ho_ten']); ?></strong> 
                                             <?php if ($is_ck): ?>
-                                                đã thanh toán <span class="pay-tag pay-tag-qr" style="font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #ecfdf5; color: #047857; font-weight: 600;">VietQR</span>
+                                                đã thanh toán <span class="pay-tag pay-tag-qr">VietQR</span>
                                             <?php else: ?>
-                                                đã đặt sân <span class="pay-tag pay-tag-cash" style="font-size: 10px; padding: 1px 5px; border-radius: 4px; background: #eff6ff; color: #1d4ed8; font-weight: 600;">Tiền mặt</span>
+                                                đã đặt sân <span class="pay-tag pay-tag-cash">Tiền mặt</span>
                                             <?php endif; ?>
                                         </div>
                                         <div class="notif-item-text">
@@ -210,7 +210,7 @@ $current_uri = $_SERVER['REQUEST_URI'];
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <div class="notification-empty">
-                                    <i class="far fa-bell-slash" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 8px; display: block;"></i>
+                                    <i class="far fa-bell-slash"></i>
                                     Chưa có thông báo nào
                                 </div>
                             <?php endif; ?>
